@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="600">
+  <!--
+    Aether Dark — Task Manager Button States
+    normal(y=0), hover(y=100), minimized(y=200), active(y=300), attention(y=400), focus(y=500)
+    radius.md={{ token "radius.md" }}
+  -->
+  <rect id="normal" fill="none" x="0" y="0" width="100" height="100"/>
+
+  <rect id="hover" fill="{{ token "state.hover" }}"
+        rx="{{ token "radius.md" }}" x="4" y="104" width="92" height="92"/>
+
+  <rect id="minimized" fill="{{ token "state.faint" }}"
+        rx="{{ token "radius.md" }}" x="4" y="204" width="92" height="92"/>
+
+  <g>
+    <rect id="active" fill="{{ token "accent.glow" }}"
+          rx="{{ token "radius.md" }}" x="4" y="304" width="92" height="92"/>
+    <rect fill="{{ token "accent.default" }}" rx="2" x="44" y="392" width="12" height="4"/>
+  </g>
+
+  <rect id="attention" fill="{{ token "status.warningBg" }}"
+        rx="{{ token "radius.md" }}" x="4" y="404" width="92" height="92"/>
+
+  <rect id="focus" fill="{{ token "accent.focusBg" }}"
+        rx="{{ token "radius.md" }}" stroke="{{ token "accent.default" }}" stroke-width="1.5"
+        x="4" y="504" width="92" height="92"/>
+</svg>

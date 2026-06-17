@@ -1,0 +1,11 @@
+{
+  "_comment": "Purple accent — placeholder",
+  "blue": {
+    "600": "#6E3FC9",
+    "500": "#BF5AF2",
+    "400": "#CF6EFF",
+    "alpha35": "rgba(191,90,242,0.35)",
+    "alpha20": "rgba(191,90,242,0.20)",
+    "alpha15": "rgba(191,90,242,0.15)"
+  }
+}

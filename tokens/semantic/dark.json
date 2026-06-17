@@ -1,0 +1,116 @@
+{
+  "background": {
+    "base":    "{gray.900}",
+    "raised":  "{gray.800}",
+    "overlay": "{gray.700}",
+    "panel":   "{gray.900}",
+    "desktop": "{gray.950}"
+  },
+  "text": {
+    "primary":        "{gray.100}",
+    "secondary":      "{gray.300}",
+    "secondaryAlpha": "{white.alpha55}",
+    "disabled":       "{gray.400}",
+    "onAccent":       "#FFFFFF"
+  },
+  "border": {
+    "subtle":       "#1E1E22",
+    "default":      "#2A2A2E",
+    "strong":       "#4A4A4E",
+    "input":        "{white.alpha10}",
+    "subtleAlpha":  "{white.alpha08}",
+    "defaultAlpha": "{white.alpha12}",
+    "strongAlpha":  "{white.alpha30}"
+  },
+  "accent": {
+    "default":         "{blue.500}",
+    "hover":           "{blue.400}",
+    "active":          "{blue.600}",
+    "muted":           "{blue.alpha20}",
+    "glow":            "{blue.alpha15}",
+    "highlight":       "{blue.alpha35}",
+    "selection":       "{blue.alpha30}",
+    "focusRing":       "{blue.alpha25}",
+    "focusBg":         "{blue.alpha08}",
+    "focusRingStrong": "{blue.alpha40}"
+  },
+  "state": {
+    "faint":    "{white.alpha05}",
+    "hover":    "{white.alpha08}",
+    "selected": "{blue.alpha20}",
+    "pressed":  "{white.alpha05}"
+  },
+  "surface": {
+    "popover":   "{gray.700}",
+    "sidebar":   "{gray.900}",
+    "statusbar": "{gray.900}",
+    "card":      "{gray.800}"
+  },
+  "scrollbar": {
+    "thumb":        "{white.alpha18}",
+    "thumbHover":   "{white.alpha32}",
+    "thumbActive":  "{white.alpha45}",
+    "thumbFocused": "{blue.alpha60}",
+    "thumbPressed": "{blue.alpha80}",
+    "trackHover":   "{white.alpha04}"
+  },
+  "slider": {
+    "thumb":      "{gray.100}",
+    "thumbHover": "#FFFFFF"
+  },
+  "switch": {
+    "track": "{white.alpha15}"
+  },
+  "shadow": {
+    "popover": "{black.alpha45}",
+    "tooltip": "{black.alpha45}",
+    "slider":  "{black.alpha30}"
+  },
+  "status": {
+    "infoBg":    "rgba(100,210,255,0.15)",
+    "warningBg": "rgba(255,214,10,0.15)",
+    "errorBg":   "rgba(255,69,58,0.15)"
+  },
+  "destructive": "{semantic.destructive}",
+  "warning":     "{semantic.warning}",
+  "success":     "{semantic.success}",
+  "info":        "{semantic.info}",
+  "traffic": {
+    "close":    "#FF5F57",
+    "minimize": "#FFBD2E",
+    "maximize": "#28C840",
+    "inactive": "#484848"
+  },
+  "button": {
+    "highlight": "{white.alpha18}"
+  },
+  "terminal": {
+    "background":         "{background.base}",
+    "foreground":         "{text.primary}",
+    "foregroundFaint":    "{text.secondary}",
+    "foregroundIntense":  "#FFFFFF",
+    "black":              "{gray.950}",
+    "blackIntense":       "{gray.700}",
+    "red":                "{semantic.destructive}",
+    "redFaint":           "#A3291D",
+    "redIntense":         "#FF6961",
+    "green":              "{semantic.success}",
+    "greenFaint":         "#1E863B",
+    "greenIntense":       "#34C759",
+    "yellow":             "{semantic.warning}",
+    "yellowFaint":        "#A38C07",
+    "yellowIntense":      "#FFD426",
+    "blue":               "{blue.500}",
+    "blueFaint":          "#0752A3",
+    "blueIntense":        "{blue.400}",
+    "magenta":            "{purple.500}",
+    "magentaFaint":       "#7A3A9E",
+    "magentaIntense":     "{purple.400}",
+    "cyan":               "{semantic.info}",
+    "cyanFaint":          "#41869E",
+    "cyanIntense":        "#5AC8FA",
+    "white":              "{gray.100}",
+    "whiteFaint":         "{gray.300}",
+    "whiteIntense":       "#FFFFFF"
+  }
+}

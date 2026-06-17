@@ -1,0 +1,27 @@
+[kdeglobals]
+ColorScheme={{ token "theme.name" }}
+Icons={{ token "icon.theme" }}
+font={{ token "font.ui" }},{{ token "font.ui.size" }},-1,5,400,0,0,0,0,0
+fixed={{ token "font.mono" }},{{ token "font.mono.size" }},-1,5,400,0,0,0,0,0
+
+[ksplashrc][KSplash]
+Engine=KSplashQML
+Theme=com.aether.kde
+
+[plasmarc][Theme]
+name={{ token "theme.name" }}
+
+[KDE][General]
+widgetStyle=kvantum-dark
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.klassy
+theme=
+
+[kwinrc][Plugins]
+blurEnabled=true
+roundcornersEnabled=true
+
+[kwinrc][Effect-blur]
+BlurStrength={{ token "animation.speed" }}
+NoiseStrength=0

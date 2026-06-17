@@ -1,0 +1,13 @@
+{
+  "_comment": "Standard preset: default Aether Dark design. Balanced blur + radius.",
+  "radius.window":  "12",
+  "radius.md":      "10",
+  "radius.lg":      "14",
+  "radius.xl":      "18",
+  "blur.panel":     "32",
+  "blur.menu":      "48",
+  "blur.window":    "20",
+  "panel.opacity":  "0.72",
+  "menu.opacity":   "0.75",
+  "window.opacity": "0.88"
+}

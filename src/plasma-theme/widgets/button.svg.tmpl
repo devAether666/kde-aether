@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="400">
+  <!--
+    Aether Dark — Button States (normal=y0, hover=y100, pressed=y200, focus=y300)
+    radius.md={{ token "radius.md" }}
+  -->
+  <defs>
+    <style>
+      .normal  { fill: {{ token "state.hover" }}; }
+      .hover   { fill: {{ token "border.defaultAlpha" }}; }
+      .pressed { fill: {{ token "state.faint" }}; }
+      .focus   { fill: {{ token "state.selected" }}; stroke: {{ token "accent.default" }}; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <!-- normal (y=0) -->
+  <rect id="center"      class="normal"
+        x="{{ token "radius.md" }}" y="{{ token "radius.md" }}"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+  <rect id="top"         class="normal" x="{{ token "radius.md" }}" y="0"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="{{ token "radius.md" }}"/>
+  <rect id="bottom"      class="normal" x="{{ token "radius.md" }}"
+        y="{{ sub 100 (atoi (token "radius.md")) }}"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="{{ token "radius.md" }}"/>
+  <rect id="left"        class="normal" x="0" y="{{ token "radius.md" }}"
+        width="{{ token "radius.md" }}" height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+  <rect id="right"       class="normal"
+        x="{{ sub 100 (atoi (token "radius.md")) }}" y="{{ token "radius.md" }}"
+        width="{{ token "radius.md" }}" height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+  <path id="topleft"     class="normal" d="M {{ token "radius.md" }} 0 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 0 {{ token "radius.md" }} L 0 0 Z"/>
+  <path id="topright"    class="normal" d="M {{ sub 100 (atoi (token "radius.md")) }} 0 L 100 0 L 100 {{ token "radius.md" }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ sub 100 (atoi (token "radius.md")) }} 0 Z"/>
+  <path id="bottomleft"  class="normal" d="M 0 {{ sub 100 (atoi (token "radius.md")) }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ token "radius.md" }} 100 L 0 100 Z"/>
+  <path id="bottomright" class="normal" d="M 100 {{ sub 100 (atoi (token "radius.md")) }} L 100 100 L {{ sub 100 (atoi (token "radius.md")) }} 100 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 100 {{ sub 100 (atoi (token "radius.md")) }} Z"/>
+
+  <!-- hover (y=100) -->
+  <g transform="translate(0,100)">
+    <rect id="hover-center"      class="hover"
+          x="{{ token "radius.md" }}" y="{{ token "radius.md" }}"
+          width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"
+          height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+    <rect id="hover-top"         class="hover" x="{{ token "radius.md" }}" y="0"
+          width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="{{ token "radius.md" }}"/>
+    <rect id="hover-bottom"      class="hover" x="{{ token "radius.md" }}"
+          y="{{ sub 100 (atoi (token "radius.md")) }}"
+          width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="{{ token "radius.md" }}"/>
+    <rect id="hover-left"        class="hover" x="0" y="{{ token "radius.md" }}"
+          width="{{ token "radius.md" }}" height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+    <rect id="hover-right"       class="hover"
+          x="{{ sub 100 (atoi (token "radius.md")) }}" y="{{ token "radius.md" }}"
+          width="{{ token "radius.md" }}" height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+    <path id="hover-topleft"     class="hover" d="M {{ token "radius.md" }} 0 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 0 {{ token "radius.md" }} L 0 0 Z"/>
+    <path id="hover-topright"    class="hover" d="M {{ sub 100 (atoi (token "radius.md")) }} 0 L 100 0 L 100 {{ token "radius.md" }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ sub 100 (atoi (token "radius.md")) }} 0 Z"/>
+    <path id="hover-bottomleft"  class="hover" d="M 0 {{ sub 100 (atoi (token "radius.md")) }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ token "radius.md" }} 100 L 0 100 Z"/>
+    <path id="hover-bottomright" class="hover" d="M 100 {{ sub 100 (atoi (token "radius.md")) }} L 100 100 L {{ sub 100 (atoi (token "radius.md")) }} 100 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 100 {{ sub 100 (atoi (token "radius.md")) }} Z"/>
+  </g>
+
+  <!-- pressed (y=200) -->
+  <g transform="translate(0,200)">
+    <rect id="pressed-center"      class="pressed"
+          x="{{ token "radius.md" }}" y="{{ token "radius.md" }}"
+          width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"
+          height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+    <rect id="pressed-top"         class="pressed" x="{{ token "radius.md" }}" y="0"
+          width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="{{ token "radius.md" }}"/>
+    <rect id="pressed-bottom"      class="pressed" x="{{ token "radius.md" }}"
+          y="{{ sub 100 (atoi (token "radius.md")) }}"
+          width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="{{ token "radius.md" }}"/>
+    <rect id="pressed-left"        class="pressed" x="0" y="{{ token "radius.md" }}"
+          width="{{ token "radius.md" }}" height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+    <rect id="pressed-right"       class="pressed"
+          x="{{ sub 100 (atoi (token "radius.md")) }}" y="{{ token "radius.md" }}"
+          width="{{ token "radius.md" }}" height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+    <path id="pressed-topleft"     class="pressed" d="M {{ token "radius.md" }} 0 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 0 {{ token "radius.md" }} L 0 0 Z"/>
+    <path id="pressed-topright"    class="pressed" d="M {{ sub 100 (atoi (token "radius.md")) }} 0 L 100 0 L 100 {{ token "radius.md" }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ sub 100 (atoi (token "radius.md")) }} 0 Z"/>
+    <path id="pressed-bottomleft"  class="pressed" d="M 0 {{ sub 100 (atoi (token "radius.md")) }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ token "radius.md" }} 100 L 0 100 Z"/>
+    <path id="pressed-bottomright" class="pressed" d="M 100 {{ sub 100 (atoi (token "radius.md")) }} L 100 100 L {{ sub 100 (atoi (token "radius.md")) }} 100 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 100 {{ sub 100 (atoi (token "radius.md")) }} Z"/>
+  </g>
+
+  <!-- focus (y=300) -->
+  <g transform="translate(0,300)">
+    <rect id="focus-center"      class="focus"
+          x="{{ token "radius.md" }}" y="{{ token "radius.md" }}"
+          width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"
+          height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+    <rect id="focus-top"         class="focus" x="{{ token "radius.md" }}" y="0"
+          width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="{{ token "radius.md" }}"/>
+    <rect id="focus-bottom"      class="focus" x="{{ token "radius.md" }}"
+          y="{{ sub 100 (atoi (token "radius.md")) }}"
+          width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="{{ token "radius.md" }}"/>
+    <rect id="focus-left"        class="focus" x="0" y="{{ token "radius.md" }}"
+          width="{{ token "radius.md" }}" height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+    <rect id="focus-right"       class="focus"
+          x="{{ sub 100 (atoi (token "radius.md")) }}" y="{{ token "radius.md" }}"
+          width="{{ token "radius.md" }}" height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+    <path id="focus-topleft"     class="focus" d="M {{ token "radius.md" }} 0 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 0 {{ token "radius.md" }} L 0 0 Z"/>
+    <path id="focus-topright"    class="focus" d="M {{ sub 100 (atoi (token "radius.md")) }} 0 L 100 0 L 100 {{ token "radius.md" }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ sub 100 (atoi (token "radius.md")) }} 0 Z"/>
+    <path id="focus-bottomleft"  class="focus" d="M 0 {{ sub 100 (atoi (token "radius.md")) }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ token "radius.md" }} 100 L 0 100 Z"/>
+    <path id="focus-bottomright" class="focus" d="M 100 {{ sub 100 (atoi (token "radius.md")) }} L 100 100 L {{ sub 100 (atoi (token "radius.md")) }} 100 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 100 {{ sub 100 (atoi (token "radius.md")) }} Z"/>
+  </g>
+</svg>

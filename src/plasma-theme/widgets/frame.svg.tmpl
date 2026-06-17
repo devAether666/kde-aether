@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+  <!-- Aether Dark — Generic Frame (border only) radius.md={{ token "radius.md" }} -->
+  <rect id="hint-stretch-borders" x="0" y="0" width="0" height="0"/>
+  <rect id="hint-tile-center"     x="0" y="0" width="0" height="0"/>
+  <rect id="hint-left-margin"   x="0" y="0" width="{{ token "radius.md" }}" height="0"/>
+  <rect id="hint-right-margin"  x="0" y="0" width="{{ token "radius.md" }}" height="0"/>
+  <rect id="hint-top-margin"    x="0" y="0" width="0" height="{{ token "radius.md" }}"/>
+  <rect id="hint-bottom-margin" x="0" y="0" width="0" height="{{ token "radius.md" }}"/>
+  <rect id="center" fill="none"
+        x="{{ token "radius.md" }}" y="{{ token "radius.md" }}"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+  <rect id="top"    fill="{{ token "border.subtleAlpha" }}"
+        x="{{ token "radius.md" }}" y="0"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="1"/>
+  <rect id="bottom" fill="{{ token "border.subtleAlpha" }}"
+        x="{{ token "radius.md" }}" y="99"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}" height="1"/>
+  <rect id="left"   fill="{{ token "border.subtleAlpha" }}" x="0"
+        y="{{ token "radius.md" }}" width="1"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+  <rect id="right"  fill="{{ token "border.subtleAlpha" }}" x="99"
+        y="{{ token "radius.md" }}" width="1"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.md"))) }}"/>
+  <path id="topleft"     fill="{{ token "border.subtleAlpha" }}"
+        d="M {{ token "radius.md" }} 0 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 0 {{ token "radius.md" }} L 0 0 Z"/>
+  <path id="topright"    fill="{{ token "border.subtleAlpha" }}"
+        d="M {{ sub 100 (atoi (token "radius.md")) }} 0 L 100 0 L 100 {{ token "radius.md" }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ sub 100 (atoi (token "radius.md")) }} 0 Z"/>
+  <path id="bottomleft"  fill="{{ token "border.subtleAlpha" }}"
+        d="M 0 {{ sub 100 (atoi (token "radius.md")) }} A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 {{ token "radius.md" }} 100 L 0 100 Z"/>
+  <path id="bottomright" fill="{{ token "border.subtleAlpha" }}"
+        d="M 100 {{ sub 100 (atoi (token "radius.md")) }} L 100 100 L {{ sub 100 (atoi (token "radius.md")) }} 100 A {{ token "radius.md" }} {{ token "radius.md" }} 0 0 0 100 {{ sub 100 (atoi (token "radius.md")) }} Z"/>
+</svg>

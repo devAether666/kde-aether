@@ -1,0 +1,8 @@
+[SddmGreeterTheme]
+Name=Aether Dark
+Description=macOS × GNOME 50 fusion login theme for KDE
+Author=aether
+Version=0.1.0
+License=GPL-3.0
+Type=sddm-theme
+Id=com.aether.kde.sddm

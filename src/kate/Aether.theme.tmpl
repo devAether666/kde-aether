@@ -1,0 +1,171 @@
+{
+    "metadata": {
+        "name": "{{ token "theme.name" }}",
+        "revision": 1
+    },
+    "editor-colors": {
+        "BackgroundColor":         "#{{ stripHash (token "background.base") }}",
+        "CodeFolding":             "#{{ stripHash (token "background.overlay") }}",
+        "BracketMatching":         "#{{ stripHash (token "accent.muted") }}",
+        "CurrentLine":             "#{{ stripHash (token "background.raised") }}",
+        "CurrentLineNumber":       "#{{ stripHash (token "text.secondary") }}",
+        "IconBorder":              "#{{ stripHash (token "background.raised") }}",
+        "IndentationLine":         "#{{ stripHash (token "border.subtle") }}",
+        "LineNumbers":             "#{{ stripHash (token "text.disabled") }}",
+        "MarkBookmark":            "#{{ stripHash (token "terminal.blue") }}",
+        "MarkBreakpointActive":    "#{{ stripHash (token "terminal.red") }}",
+        "MarkBreakpointDisabled":  "#{{ stripHash (token "text.disabled") }}",
+        "MarkBreakpointReached":   "#{{ stripHash (token "terminal.yellow") }}",
+        "MarkError":               "#{{ stripHash (token "terminal.red") }}",
+        "MarkExecution":           "#{{ stripHash (token "terminal.green") }}",
+        "MarkWarning":             "#{{ stripHash (token "terminal.yellow") }}",
+        "ModifiedLines":           "#{{ stripHash (token "terminal.yellow") }}",
+        "ReplaceHighlight":        "#{{ stripHash (token "terminal.green") }}",
+        "SavedLines":              "#{{ stripHash (token "terminal.green") }}",
+        "SearchHighlight":         "#{{ stripHash (token "accent.default") }}",
+        "Separator":               "#{{ stripHash (token "border.subtle") }}",
+        "SpellChecking":           "#{{ stripHash (token "terminal.red") }}",
+        "TabMarker":               "#{{ stripHash (token "border.subtle") }}",
+        "TemplateBackground":      "#{{ stripHash (token "background.overlay") }}",
+        "TemplateFocusedEditablePlaceholder": "#{{ stripHash (token "accent.muted") }}",
+        "TemplateNotEditablePlaceholder":     "#{{ stripHash (token "background.raised") }}",
+        "TemplateReadOnlyPlaceholder":        "#{{ stripHash (token "background.raised") }}",
+        "TextSelection":           "#{{ stripHash (token "accent.selection") }}",
+        "WordWrapMarker":          "#{{ stripHash (token "border.subtle") }}"
+    },
+    "text-styles": {
+        "Normal": {
+            "text-color":          "#{{ stripHash (token "text.primary") }}",
+            "selected-text-color": "#{{ stripHash (token "text.primary") }}"
+        },
+        "Keyword": {
+            "text-color":          "#{{ stripHash (token "terminal.red") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.red") }}",
+            "bold": true
+        },
+        "Function": {
+            "text-color":          "#{{ stripHash (token "terminal.blue") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.blue") }}"
+        },
+        "Variable": {
+            "text-color":          "#{{ stripHash (token "terminal.magenta") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.magenta") }}"
+        },
+        "ControlFlow": {
+            "text-color":          "#{{ stripHash (token "terminal.red") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.red") }}",
+            "bold": true
+        },
+        "Operator": {
+            "text-color":          "#{{ stripHash (token "text.secondary") }}",
+            "selected-text-color": "#{{ stripHash (token "text.secondary") }}"
+        },
+        "BuiltIn": {
+            "text-color":          "#{{ stripHash (token "terminal.cyan") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.cyan") }}"
+        },
+        "Extension": {
+            "text-color":          "#{{ stripHash (token "terminal.cyan") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.cyan") }}"
+        },
+        "Preprocessor": {
+            "text-color":          "#{{ stripHash (token "terminal.magenta") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.magenta") }}"
+        },
+        "Attribute": {
+            "text-color":          "#{{ stripHash (token "terminal.yellow") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.yellow") }}"
+        },
+        "Char": {
+            "text-color":          "#{{ stripHash (token "terminal.green") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.green") }}"
+        },
+        "SpecialChar": {
+            "text-color":          "#{{ stripHash (token "terminal.cyan") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.cyan") }}"
+        },
+        "String": {
+            "text-color":          "#{{ stripHash (token "terminal.green") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.green") }}"
+        },
+        "VerbatimString": {
+            "text-color":          "#{{ stripHash (token "terminal.green") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.green") }}"
+        },
+        "SpecialString": {
+            "text-color":          "#{{ stripHash (token "terminal.cyan") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.cyan") }}"
+        },
+        "Import": {
+            "text-color":          "#{{ stripHash (token "terminal.magenta") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.magenta") }}"
+        },
+        "DataType": {
+            "text-color":          "#{{ stripHash (token "terminal.cyan") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.cyan") }}",
+            "italic": true
+        },
+        "DecVal": {
+            "text-color":          "#{{ stripHash (token "terminal.magenta") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.magenta") }}"
+        },
+        "BaseN": {
+            "text-color":          "#{{ stripHash (token "terminal.magenta") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.magenta") }}"
+        },
+        "Float": {
+            "text-color":          "#{{ stripHash (token "terminal.magenta") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.magenta") }}"
+        },
+        "Constant": {
+            "text-color":          "#{{ stripHash (token "terminal.magenta") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.magenta") }}"
+        },
+        "Comment": {
+            "text-color":          "#{{ stripHash (token "text.disabled") }}",
+            "selected-text-color": "#{{ stripHash (token "text.disabled") }}",
+            "italic": true
+        },
+        "Documentation": {
+            "text-color":          "#{{ stripHash (token "text.secondary") }}",
+            "selected-text-color": "#{{ stripHash (token "text.secondary") }}",
+            "italic": true
+        },
+        "Annotation": {
+            "text-color":          "#{{ stripHash (token "terminal.yellow") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.yellow") }}"
+        },
+        "CommentVar": {
+            "text-color":          "#{{ stripHash (token "text.secondary") }}",
+            "selected-text-color": "#{{ stripHash (token "text.secondary") }}",
+            "italic": true
+        },
+        "RegionMarker": {
+            "text-color":          "#{{ stripHash (token "text.secondary") }}",
+            "selected-text-color": "#{{ stripHash (token "text.secondary") }}"
+        },
+        "Information": {
+            "text-color":          "#{{ stripHash (token "semantic.info") }}",
+            "selected-text-color": "#{{ stripHash (token "semantic.info") }}"
+        },
+        "Warning": {
+            "text-color":          "#{{ stripHash (token "semantic.warning") }}",
+            "selected-text-color": "#{{ stripHash (token "semantic.warning") }}"
+        },
+        "Alert": {
+            "text-color":          "#{{ stripHash (token "semantic.destructive") }}",
+            "selected-text-color": "#{{ stripHash (token "semantic.destructive") }}",
+            "bold": true
+        },
+        "Error": {
+            "text-color":          "#{{ stripHash (token "semantic.destructive") }}",
+            "selected-text-color": "#{{ stripHash (token "semantic.destructive") }}",
+            "underline": true
+        },
+        "Others": {
+            "text-color":          "#{{ stripHash (token "terminal.cyan") }}",
+            "selected-text-color": "#{{ stripHash (token "terminal.cyan") }}"
+        }
+    },
+    "custom-styles": {}
+}

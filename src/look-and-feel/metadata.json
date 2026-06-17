@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [{"Email": "", "Name": "aether"}],
+        "Description": "Aether Dark — macOS × GNOME 50 fusion global theme",
+        "Id": "com.aether.kde",
+        "License": "GPL-3.0",
+        "Name": "Aether Dark",
+        "Version": "0.1.0",
+        "Website": ""
+    },
+    "X-Plasma-API": "6.0",
+    "X-Plasma-MainScript": ""
+}

@@ -1,0 +1,167 @@
+/* Aether Dark — GTK 4 Theme
+   Generated from Design Tokens. Do not edit directly.
+   radius.md={{ token "radius.md" }}px  radius.lg={{ token "radius.lg" }}px */
+
+/* ── Color Variables ── */
+@define-color window_bg_color        {{ token "background.base" }};
+@define-color window_fg_color        {{ token "text.primary" }};
+@define-color view_bg_color          {{ token "background.base" }};
+@define-color view_fg_color          {{ token "text.primary" }};
+@define-color headerbar_bg_color     {{ hexToRGBA (token "background.base") (token "window.opacity") }};
+@define-color headerbar_fg_color     {{ token "text.primary" }};
+@define-color headerbar_border_color {{ token "border.subtleAlpha" }};
+@define-color sidebar_bg_color       {{ hexToRGBA (token "surface.sidebar") "0.60" }};
+@define-color card_bg_color          {{ hexToRGBA (token "surface.card") "0.90" }};
+@define-color card_fg_color          {{ token "text.primary" }};
+@define-color popover_bg_color       {{ hexToRGBA (token "surface.popover") (token "menu.opacity") }};
+@define-color popover_fg_color       {{ token "text.primary" }};
+@define-color accent_bg_color        {{ token "accent.default" }};
+@define-color accent_fg_color        {{ token "text.onAccent" }};
+@define-color accent_color           {{ token "accent.default" }};
+@define-color destructive_bg_color   {{ token "destructive" }};
+@define-color destructive_fg_color   {{ token "text.onAccent" }};
+@define-color success_bg_color       {{ token "success" }};
+@define-color warning_bg_color       {{ token "warning" }};
+@define-color error_bg_color         {{ token "destructive" }};
+@define-color borders                {{ token "border.input" }};
+
+/* ── Window ── */
+window, .background { background-color: @window_bg_color; color: @window_fg_color; }
+
+/* ── Headerbar ── */
+headerbar {
+    background-color: @headerbar_bg_color;
+    border-bottom: 1px solid @headerbar_border_color;
+    padding: 4px 12px;
+    min-height: {{ token "titlebar.height" }}px;
+}
+headerbar windowtitle .title    { font-weight: 500; font-size: {{ token "fontSize.base" }}px; }
+headerbar windowtitle .subtitle { color: {{ token "text.secondary" }}; font-size: {{ token "fontSize.xs" }}px; }
+
+/* ── Button ── */
+button {
+    background-color: {{ token "state.hover" }};
+    border: 1px solid @borders;
+    border-radius: {{ token "radius.md" }}px;
+    color: @window_fg_color;
+    padding: 5px 14px;
+    min-height: 28px;
+}
+button:hover        { background-color: {{ token "border.defaultAlpha" }}; }
+button:active       { background-color: {{ token "state.faint" }}; }
+button:focus-within { border-color: @accent_color; outline: 2px solid {{ token "accent.highlight" }}; outline-offset: 0; }
+button:disabled     { background-color: {{ token "state.faint" }}; color: {{ token "text.disabled" }}; }
+button.suggested-action        { background-color: @accent_bg_color; color: @accent_fg_color; border-color: @accent_bg_color; }
+button.suggested-action:hover  { background-color: {{ token "accent.hover" }}; }
+button.destructive-action      { background-color: @destructive_bg_color; color: @destructive_fg_color; border-color: @destructive_bg_color; }
+button.flat, .flat > button    { background-color: transparent; border-color: transparent; box-shadow: none; }
+button.flat:hover               { background-color: {{ token "state.hover" }}; }
+
+/* ── Entry ── */
+entry {
+    background-color: {{ token "state.hover" }};
+    border: 1px solid @borders;
+    border-radius: {{ token "radius.md" }}px;
+    color: @window_fg_color;
+    caret-color: @accent_color;
+    selection-background-color: {{ token "accent.selection" }};
+    padding: 6px 10px;
+    min-height: 32px;
+}
+entry:focus    { border-color: @accent_color; background-color: {{ token "accent.focusBg" }}; outline: 1px solid {{ token "accent.focusRingStrong" }}; }
+entry:disabled { background-color: {{ token "state.faint" }}; color: {{ token "text.disabled" }}; }
+
+/* ── DropDown / ComboBox ── */
+dropdown button, combobox button { border-radius: {{ token "radius.md" }}px; }
+
+/* ── Check / Radio ── */
+check, radio {
+    background-color: {{ token "state.hover" }};
+    border: 1px solid {{ token "switch.track" }};
+    min-width: 16px; min-height: 16px;
+}
+check            { border-radius: {{ token "radius.sm" }}px; }
+radio            { border-radius: 50%; }
+check:checked,
+radio:checked    { background-color: @accent_bg_color; border-color: @accent_bg_color; color: @accent_fg_color; }
+check:hover,
+radio:hover      { border-color: {{ token "accent.hover" }}; }
+
+/* ── Switch ── */
+switch                { background-color: {{ token "switch.track" }}; border-radius: 14px; min-width: 44px; min-height: 24px; }
+switch:checked        { background-color: @accent_bg_color; }
+switch slider         { background-color: {{ token "slider.thumbHover" }}; border-radius: 50%; min-width: 20px; min-height: 20px; margin: 2px; }
+
+/* ── Scale ── */
+scale trough          { background-color: {{ token "border.defaultAlpha" }}; border-radius: 3px; min-height: 4px; }
+scale trough highlight{ background-color: @accent_bg_color; border-radius: 3px; }
+scale slider          { background-color: {{ token "slider.thumbHover" }}; border-radius: 50%; min-width: 16px; min-height: 16px; }
+scale slider:active   { background-color: @accent_bg_color; }
+
+/* ── Scrollbar ── */
+scrollbar             { background-color: transparent; min-width: 6px; min-height: 6px; }
+scrollbar trough      { background-color: transparent; }
+scrollbar slider      { background-color: {{ token "scrollbar.thumb" }}; border-radius: {{ token "radius.sm" }}px; min-width: 5px; min-height: 5px; margin: 1px; }
+scrollbar slider:hover { background-color: {{ token "scrollbar.thumbHover" }}; }
+scrollbar slider:active{ background-color: {{ token "scrollbar.thumbActive" }}; }
+scrollbar.overlay-indicator           { opacity: 0; transition: opacity 200ms; }
+scrollbar.overlay-indicator.hovering  { opacity: 1; }
+
+/* ── Progress / LevelBar ── */
+progressbar trough    { background-color: {{ token "border.defaultAlpha" }}; border-radius: 3px; min-height: 6px; }
+progressbar progress  { background-color: @accent_bg_color; border-radius: 3px; }
+levelbar block.filled { background-color: @accent_bg_color; border-radius: 2px; }
+levelbar block.empty  { background-color: {{ token "border.subtleAlpha" }}; border-radius: 2px; }
+
+/* ── Popover / Menu ── */
+popover > contents, popovermenu contents {
+    background-color: @popover_bg_color;
+    border: 1px solid @borders;
+    border-radius: {{ token "radius.lg" }}px;
+    padding: 4px;
+}
+modelbutton         { padding: 6px 12px; border-radius: {{ token "radius.sm" }}px; color: @window_fg_color; }
+modelbutton:hover   { background-color: {{ token "state.selected" }}; }
+separator           { background-color: {{ token "border.subtleAlpha" }}; min-height: 1px; margin: 3px 8px; }
+
+/* ── Tooltip ── */
+tooltip {
+    background-color: @popover_bg_color;
+    color: @popover_fg_color;
+    border: 1px solid @borders;
+    border-radius: {{ token "radius.md" }}px;
+    padding: 4px 10px;
+}
+
+/* ── ListView / ColumnView ── */
+listview row          { padding: 4px 8px; border-radius: {{ token "radius.sm" }}px; }
+listview row:hover    { background-color: {{ token "state.hover" }}; }
+listview row:selected { background-color: {{ token "state.selected" }}; }
+columnview row:hover    { background-color: {{ token "state.hover" }}; }
+columnview row:selected { background-color: {{ token "state.selected" }}; }
+columnview header button{ color: {{ token "text.secondary" }}; background-color: transparent; border-color: transparent; }
+
+/* ── Notebook ── */
+notebook header       { border-bottom: 1px solid {{ token "border.subtleAlpha" }}; }
+notebook tab          { padding: 6px 14px; border-radius: {{ token "radius.sm" }}px {{ token "radius.sm" }}px 0 0; color: {{ token "text.secondary" }}; }
+notebook tab:checked  { color: @accent_color; border-bottom: 2px solid @accent_color; }
+
+/* ── Sidebar ── */
+.sidebar              { background-color: @sidebar_bg_color; }
+.sidebar row          { padding: 6px 12px; border-radius: {{ token "radius.sm" }}px; }
+.sidebar row:hover    { background-color: {{ token "state.hover" }}; }
+.sidebar row:selected { background-color: {{ token "state.selected" }}; }
+
+/* ── Card ── */
+.card {
+    background-color: @card_bg_color;
+    border: 1px solid {{ token "border.subtleAlpha" }};
+    border-radius: {{ token "radius.lg" }}px;
+    padding: 12px;
+}
+
+/* ── Status ── */
+.success { color: @success_bg_color; }
+.warning { color: @warning_bg_color; }
+.error   { color: @error_bg_color;   }
+infobar  { background-color: {{ token "state.faint" }}; border-bottom: 1px solid {{ token "border.subtleAlpha" }}; }

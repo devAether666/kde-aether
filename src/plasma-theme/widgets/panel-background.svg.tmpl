@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+  <!--
+    Aether Dark — Panel Background
+    Plasma selects translucent/ or opaque/ variant based on compositor.
+    panel.opacity={{ token "panel.opacity" }} radius.lg={{ token "radius.lg" }}
+  -->
+  <rect id="hint-stretch-borders" x="0" y="0" width="0" height="0"/>
+  <rect id="hint-tile-center"     x="0" y="0" width="0" height="0"/>
+  <rect id="hint-left-margin"   x="0" y="0" width="{{ token "radius.lg" }}" height="0"/>
+  <rect id="hint-right-margin"  x="0" y="0" width="{{ token "radius.lg" }}" height="0"/>
+  <rect id="hint-top-margin"    x="0" y="0" width="0" height="{{ token "radius.lg" }}"/>
+  <rect id="hint-bottom-margin" x="0" y="0" width="0" height="{{ token "radius.lg" }}"/>
+  <defs>
+    <style>.bg { fill: {{ hexToRGBA (token "background.panel") (token "panel.opacity") }}; }</style>
+  </defs>
+  <rect id="center" class="bg"
+        x="{{ token "radius.lg" }}" y="{{ token "radius.lg" }}"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.lg"))) }}"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.lg"))) }}"/>
+  <rect id="top" class="bg" x="{{ token "radius.lg" }}" y="0"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.lg"))) }}" height="{{ token "radius.lg" }}"/>
+  <rect id="bottom" class="bg" x="{{ token "radius.lg" }}"
+        y="{{ sub 100 (atoi (token "radius.lg")) }}"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.lg"))) }}" height="{{ token "radius.lg" }}"/>
+  <rect id="left" class="bg" x="0" y="{{ token "radius.lg" }}"
+        width="{{ token "radius.lg" }}"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.lg"))) }}"/>
+  <rect id="right" class="bg"
+        x="{{ sub 100 (atoi (token "radius.lg")) }}" y="{{ token "radius.lg" }}"
+        width="{{ token "radius.lg" }}"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.lg"))) }}"/>
+  <path id="topleft" class="bg"
+        d="M {{ token "radius.lg" }} 0 A {{ token "radius.lg" }} {{ token "radius.lg" }} 0 0 0 0 {{ token "radius.lg" }} L 0 0 Z"/>
+  <path id="topright" class="bg"
+        d="M {{ sub 100 (atoi (token "radius.lg")) }} 0 L 100 0 L 100 {{ token "radius.lg" }} A {{ token "radius.lg" }} {{ token "radius.lg" }} 0 0 0 {{ sub 100 (atoi (token "radius.lg")) }} 0 Z"/>
+  <path id="bottomleft" class="bg"
+        d="M 0 {{ sub 100 (atoi (token "radius.lg")) }} A {{ token "radius.lg" }} {{ token "radius.lg" }} 0 0 0 {{ token "radius.lg" }} 100 L 0 100 Z"/>
+  <path id="bottomright" class="bg"
+        d="M 100 {{ sub 100 (atoi (token "radius.lg")) }} L 100 100 L {{ sub 100 (atoi (token "radius.lg")) }} 100 A {{ token "radius.lg" }} {{ token "radius.lg" }} 0 0 0 100 {{ sub 100 (atoi (token "radius.lg")) }} Z"/>
+</svg>

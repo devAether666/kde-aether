@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+  <!-- Aether Dark — Dialog Background window.opacity={{ token "window.opacity" }} radius.xl={{ token "radius.xl" }} -->
+  <rect id="hint-stretch-borders" x="0" y="0" width="0" height="0"/>
+  <rect id="hint-tile-center"     x="0" y="0" width="0" height="0"/>
+  <rect id="hint-left-margin"   x="0" y="0" width="{{ token "radius.xl" }}" height="0"/>
+  <rect id="hint-right-margin"  x="0" y="0" width="{{ token "radius.xl" }}" height="0"/>
+  <rect id="hint-top-margin"    x="0" y="0" width="0" height="{{ token "radius.xl" }}"/>
+  <rect id="hint-bottom-margin" x="0" y="0" width="0" height="{{ token "radius.xl" }}"/>
+  <defs>
+    <style>.bg { fill: {{ hexToRGBA (token "background.base") (token "window.opacity") }}; }</style>
+  </defs>
+  <rect id="center" class="bg"
+        x="{{ token "radius.xl" }}" y="{{ token "radius.xl" }}"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.xl"))) }}"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.xl"))) }}"/>
+  <rect id="top" class="bg" x="{{ token "radius.xl" }}" y="0"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.xl"))) }}" height="{{ token "radius.xl" }}"/>
+  <rect id="bottom" class="bg" x="{{ token "radius.xl" }}"
+        y="{{ sub 100 (atoi (token "radius.xl")) }}"
+        width="{{ sub 100 (mul 2 (atoi (token "radius.xl"))) }}" height="{{ token "radius.xl" }}"/>
+  <rect id="left" class="bg" x="0" y="{{ token "radius.xl" }}"
+        width="{{ token "radius.xl" }}"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.xl"))) }}"/>
+  <rect id="right" class="bg"
+        x="{{ sub 100 (atoi (token "radius.xl")) }}" y="{{ token "radius.xl" }}"
+        width="{{ token "radius.xl" }}"
+        height="{{ sub 100 (mul 2 (atoi (token "radius.xl"))) }}"/>
+  <path id="topleft" class="bg"
+        d="M {{ token "radius.xl" }} 0 A {{ token "radius.xl" }} {{ token "radius.xl" }} 0 0 0 0 {{ token "radius.xl" }} L 0 0 Z"/>
+  <path id="topright" class="bg"
+        d="M {{ sub 100 (atoi (token "radius.xl")) }} 0 L 100 0 L 100 {{ token "radius.xl" }} A {{ token "radius.xl" }} {{ token "radius.xl" }} 0 0 0 {{ sub 100 (atoi (token "radius.xl")) }} 0 Z"/>
+  <path id="bottomleft" class="bg"
+        d="M 0 {{ sub 100 (atoi (token "radius.xl")) }} A {{ token "radius.xl" }} {{ token "radius.xl" }} 0 0 0 {{ token "radius.xl" }} 100 L 0 100 Z"/>
+  <path id="bottomright" class="bg"
+        d="M 100 {{ sub 100 (atoi (token "radius.xl")) }} L 100 100 L {{ sub 100 (atoi (token "radius.xl")) }} 100 A {{ token "radius.xl" }} {{ token "radius.xl" }} 0 0 0 100 {{ sub 100 (atoi (token "radius.xl")) }} Z"/>
+</svg>

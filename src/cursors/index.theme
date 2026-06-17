@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=Aether
+Comment=Aether cursor theme (Phase 4: implement custom cursors)
+Inherits=Bibata-Modern-Classic,Adwaita,default

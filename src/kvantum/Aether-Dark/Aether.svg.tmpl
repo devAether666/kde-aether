@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="3000">
+  <!--
+    Aether — Kvantum Widget Atlas (token-driven)
+    Flat semi-transparent rectangles; kvconfig tints via color settings.
+  -->
+  <defs>
+    <style>
+      .frame        { fill: {{ token "border.subtleAlpha" }}; }
+      .frame-hover  { fill: {{ token "white.alpha10" }}; }
+      .frame-press  { fill: {{ token "state.faint" }}; }
+      .frame-focus  { fill: {{ token "accent.glow" }}; }
+      .frame-toggle { fill: {{ token "accent.muted" }}; }
+      .none         { fill: none; }
+      .check        { fill: {{ token "accent.default" }}; }
+      .scrollbar    { fill: {{ token "scrollbar.thumb" }}; }
+    </style>
+  </defs>
+
+  <!-- PanelButtonCommand states -->
+  <rect id="PanelButtonCommand"          class="frame"        rx="10" x="1"   y="1"   width="200" height="36"/>
+  <rect id="PanelButtonCommand-focused"  class="frame-focus"  rx="10" x="1"   y="40"  width="200" height="36"/>
+  <rect id="PanelButtonCommand-hover"    class="frame-hover"  rx="10" x="1"   y="79"  width="200" height="36"/>
+  <rect id="PanelButtonCommand-pressed"  class="frame-press"  rx="10" x="1"   y="118" width="200" height="36"/>
+  <rect id="PanelButtonCommand-toggled"  class="frame-toggle" rx="10" x="1"   y="157" width="200" height="36"/>
+  <rect id="PanelButtonCommand-disabled" fill="{{ token "white.alpha03" }}" rx="10" x="1" y="196" width="200" height="36"/>
+
+  <!-- PanelButtonTool states -->
+  <rect id="PanelButtonTool"          class="none"         rx="8" x="1" y="240" width="200" height="32"/>
+  <rect id="PanelButtonTool-focused"  class="frame-focus"  rx="8" x="1" y="275" width="200" height="32"/>
+  <rect id="PanelButtonTool-hover"    class="frame-hover"  rx="8" x="1" y="310" width="200" height="32"/>
+  <rect id="PanelButtonTool-pressed"  class="frame-press"  rx="8" x="1" y="345" width="200" height="32"/>
+  <rect id="PanelButtonTool-toggled"  class="frame-toggle" rx="8" x="1" y="380" width="200" height="32"/>
+
+  <!-- LineEdit -->
+  <rect id="LineEdit"          class="frame"       rx="10" x="1" y="430" width="200" height="34"/>
+  <rect id="LineEdit-focused"  class="frame-focus" rx="10" x="1" y="467" width="200" height="34"/>
+  <rect id="LineEdit-hover"    class="frame-hover" rx="10" x="1" y="504" width="200" height="34"/>
+  <rect id="LineEdit-disabled" fill="{{ token "white.alpha03" }}" rx="10" x="1" y="541" width="200" height="34"/>
+
+  <!-- ComboBox -->
+  <rect id="ComboBox"          class="frame"       rx="10" x="1" y="590" width="200" height="34"/>
+  <rect id="ComboBox-focused"  class="frame-focus" rx="10" x="1" y="627" width="200" height="34"/>
+  <rect id="ComboBox-hover"    class="frame-hover" rx="10" x="1" y="664" width="200" height="34"/>
+  <rect id="ComboBox-pressed"  class="frame-press" rx="10" x="1" y="701" width="200" height="34"/>
+  <rect id="ComboBox-disabled" fill="{{ token "white.alpha03" }}" rx="10" x="1" y="738" width="200" height="34"/>
+
+  <!-- GroupBox -->
+  <rect id="GroupBox"       fill="{{ token "white.alpha04" }}" rx="14" x="1" y="790"  width="200" height="100"/>
+  <rect id="GroupBox-hover" fill="{{ token "border.subtleAlpha" }}" rx="14" x="1" y="893" width="200" height="100"/>
+
+  <!-- CheckBox -->
+  <rect id="CheckBox"                  class="frame"       rx="4" x="1" y="1010" width="16" height="16"/>
+  <rect id="CheckBox-focused"          class="frame-focus" rx="4" x="1" y="1029" width="16" height="16"/>
+  <rect id="CheckBox-hover"            class="frame-hover" rx="4" x="1" y="1048" width="16" height="16"/>
+  <rect id="CheckBox-disabled"         fill="{{ token "white.alpha03" }}" rx="4" x="1" y="1067" width="16" height="16"/>
+  <rect id="CheckBox-checked"          class="check"       rx="4" x="1" y="1086" width="16" height="16"/>
+  <rect id="CheckBox-checked-focused"  class="check"       rx="4" x="1" y="1105" width="16" height="16"/>
+  <rect id="CheckBox-checked-hover"    fill="{{ token "accent.hover" }}" rx="4" x="1" y="1124" width="16" height="16"/>
+  <rect id="CheckBox-checked-disabled" fill="{{ token "accent.focusRingStrong" }}" rx="4" x="1" y="1143" width="16" height="16"/>
+
+  <!-- RadioButton -->
+  <circle id="RadioButton"                  class="frame"       cx="9" cy="1175" r="8"/>
+  <circle id="RadioButton-focused"          class="frame-focus" cx="9" cy="1196" r="8"/>
+  <circle id="RadioButton-hover"            class="frame-hover" cx="9" cy="1217" r="8"/>
+  <circle id="RadioButton-checked"          class="check"       cx="9" cy="1238" r="8"/>
+  <circle id="RadioButton-checked-focused"  class="check"       cx="9" cy="1259" r="8"/>
+
+  <!-- ScrollBar -->
+  <rect id="ScrollBarGroove"        fill="none"                              x="1" y="1290" width="8"  height="100"/>
+  <rect id="ScrollBarGroove-hover"  fill="{{ token "scrollbar.trackHover" }}" rx="4" x="1" y="1393" width="8" height="100"/>
+  <rect id="ScrollBarSlider"        class="scrollbar"                      rx="3" x="1" y="1510" width="6"  height="40"/>
+  <rect id="ScrollBarSlider-hover"  fill="{{ token "scrollbar.thumbHover" }}" rx="3" x="1" y="1553" width="6" height="40"/>
+  <rect id="ScrollBarSlider-focus"  fill="{{ token "scrollbar.thumbFocused" }}" rx="3" x="1" y="1596" width="6" height="40"/>
+  <rect id="ScrollBarSlider-pressed" fill="{{ token "scrollbar.thumbPressed" }}" rx="3" x="1" y="1639" width="6" height="40"/>
+
+  <!-- Slider -->
+  <rect id="Slider-groove"         fill="{{ token "border.defaultAlpha" }}"  rx="2" x="1" y="1700" width="200" height="4"/>
+  <rect id="Slider-groove-focused" fill="{{ token "scrollbar.thumb" }}"      rx="2" x="1" y="1707" width="200" height="4"/>
+  <rect id="SliderCursor"          fill="{{ token "accent.default" }}"        rx="6" x="1" y="1720" width="16" height="16"/>
+  <rect id="SliderCursor-hover"    fill="{{ token "accent.hover" }}"          rx="6" x="1" y="1739" width="16" height="16"/>
+  <rect id="SliderCursor-pressed"  fill="{{ token "accent.active" }}"         rx="6" x="1" y="1758" width="16" height="16"/>
+
+  <!-- Progressbar -->
+  <rect id="ProgressbarGroove" fill="{{ token "white.alpha10" }}"       rx="3" x="1" y="1800" width="200" height="6"/>
+  <rect id="Progressbar"       fill="{{ token "accent.default" }}"      rx="3" x="1" y="1809" width="100" height="6"/>
+
+  <!-- Tab -->
+  <rect id="Tab"         class="none"         rx="8" x="1" y="1840" width="120" height="32"/>
+  <rect id="Tab-focused" class="frame-focus"  rx="8" x="1" y="1875" width="120" height="32"/>
+  <rect id="Tab-hover"   class="frame-hover"  rx="8" x="1" y="1910" width="120" height="32"/>
+  <rect id="Tab-toggled" class="frame-toggle" rx="8" x="1" y="1945" width="120" height="32"/>
+
+  <!-- Menu -->
+  <rect id="Menu"              fill="{{ hexToRGBA (token "surface.popover") "0.92" }}"  rx="14" x="1" y="2000" width="200" height="200"/>
+  <rect id="MenuItem"          class="none"         rx="8" x="4" y="2003" width="194" height="32"/>
+  <rect id="MenuItem-focused"  class="frame-focus"  rx="8" x="4" y="2038" width="194" height="32"/>
+  <rect id="MenuItem-hover"    class="frame-hover"  rx="8" x="4" y="2073" width="194" height="32"/>
+  <rect id="MenuItem-selected" class="frame-toggle" rx="8" x="4" y="2108" width="194" height="32"/>
+  <rect id="MenuBar"           fill="{{ hexToRGBA (token "background.base") "0.95" }}"  x="1" y="2220" width="500" height="28"/>
+  <rect id="MenuBarItem"       class="none"         rx="6" x="4" y="2223" width="120" height="22"/>
+  <rect id="MenuBarItem-hover" class="frame-hover"  rx="6" x="4" y="2248" width="120" height="22"/>
+
+  <!-- ToolTip -->
+  <rect id="ToolTip" fill="{{ hexToRGBA (token "surface.popover") "0.92" }}" rx="10" x="1" y="2300" width="200" height="60"/>
+
+  <!-- ItemView -->
+  <rect id="ItemView"          class="none"         rx="6" x="1" y="2380" width="200" height="24"/>
+  <rect id="ItemView-hover"    class="frame-hover"  rx="6" x="1" y="2407" width="200" height="24"/>
+  <rect id="ItemView-selected" class="frame-toggle" rx="6" x="1" y="2434" width="200" height="24"/>
+  <rect id="ItemView-focused"  class="frame-focus"  rx="6" x="1" y="2461" width="200" height="24"/>
+
+  <!-- Window background -->
+  <rect id="Window" fill="{{ hexToRGBA (token "background.base") (token "window.opacity") }}" x="1" y="2520" width="500" height="200"/>
+</svg>

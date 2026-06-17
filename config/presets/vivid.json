@@ -1,0 +1,15 @@
+{
+  "_comment": "Vivid preset: stronger blur, larger radius, deeper shadows. Maximum macOS feel.",
+  "radius.window":  "16",
+  "radius.md":      "12",
+  "radius.lg":      "18",
+  "radius.xl":      "22",
+  "blur.panel":     "48",
+  "blur.menu":      "64",
+  "blur.window":    "32",
+  "panel.opacity":  "0.65",
+  "menu.opacity":   "0.68",
+  "window.opacity": "0.82",
+  "shadow.window":  "0 32px 80px rgba(0,0,0,0.75)",
+  "shadow.panel":   "0 12px 48px rgba(0,0,0,0.60)"
+}

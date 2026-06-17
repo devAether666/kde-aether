@@ -1,0 +1,44 @@
+{
+  "_comment": "All user-configurable tokens with their default values. Copy to user.json and edit.",
+
+  "radius.window":  "12",
+  "radius.sm":       "6",
+  "radius.md":      "10",
+  "radius.lg":      "14",
+  "radius.xl":      "18",
+
+  "blur.panel":     "32",
+  "blur.menu":      "48",
+  "blur.window":    "20",
+  "blur.sm":        "12",
+  "blur.md":        "20",
+
+  "panel.opacity":  "0.72",
+  "menu.opacity":   "0.75",
+  "window.opacity": "0.88",
+
+  "titlebar.height":          "32",
+  "titlebar.height.maximized":"28",
+  "traffic.size":             "14",
+  "traffic.spacing":           "8",
+  "traffic.margin.left":      "12",
+
+  "shadow.window":   "0 24px 64px rgba(0,0,0,0.65)",
+  "shadow.panel":    "0 8px 32px rgba(0,0,0,0.50)",
+  "shadow.menu":     "0 4px 16px rgba(0,0,0,0.45)",
+  "shadow.elevated": "0 8px 24px rgba(0,0,0,0.50)",
+
+  "font.ui":        "PingFang SC",
+  "font.ui.size":   "10",
+  "font.sm.size":   "9",
+  "font.mono":      "Source Code Pro",
+  "font.mono.size": "12",
+
+  "terminal.opacity": "0.90",
+
+  "animation.speed": "3",
+  "cursor.theme":    "capitaine-cursors",
+  "cursor.size":     "24",
+
+  "icon.theme":      "WhiteSur-purple-dark"
+}

@@ -1,0 +1,48 @@
+// Aether Splash Screen
+import QtQuick 2.15
+
+Rectangle {
+    id: root
+    color: "#{{ stripHash (token "background.desktop") }}"
+    width: 1920; height: 1080
+
+    Rectangle {
+        anchors.centerIn: parent
+        width: 48; height: 48
+        radius: 12
+        color: "#{{ stripHash (token "accent.default") }}"
+
+        Text {
+            anchors.centerIn: parent
+            text: "A"
+            color: "#{{ stripHash (token "text.onAccent") }}"
+            font.pixelSize: 24
+            font.weight: Font.Medium
+        }
+    }
+
+    Rectangle {
+        anchors {
+            bottom: parent.bottom
+            bottomMargin: 80
+            horizontalCenter: parent.horizontalCenter
+        }
+        width: 200; height: 3
+        radius: 2
+        color: "#{{ stripHash (token "background.overlay") }}"
+
+        Rectangle {
+            width: parent.width * (stage / 5)
+            height: parent.height
+            radius: parent.radius
+            color: "#{{ stripHash (token "accent.default") }}"
+
+            Behavior on width {
+                NumberAnimation { duration: 350; easing.type: Easing.OutCubic }
+            }
+        }
+    }
+
+    property int stage: 0
+    function updateStage(newStage) { stage = newStage }
+}

@@ -1,0 +1,252 @@
+// Aether — SDDM Login Theme (Plasma 6 / SDDM 0.21+)
+import QtQuick 2.15
+import QtQuick.Controls 2.15
+import QtQuick.Layouts 1.15
+import SddmComponents 2.0
+
+Rectangle {
+    id: root
+    width:  Screen.width
+    height: Screen.height
+    color:  "#{{ stripHash (token "background.desktop") }}"
+
+    // ── Background ──
+    Image {
+        anchors.fill: parent
+        source: config.background !== undefined ? config.background : ""
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+    }
+    Rectangle {
+        anchors.fill: parent
+        color: "{{ hexToQtARGB (token "background.desktop") "0.55" }}"
+    }
+
+    // ── Clock ──
+    Column {
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            top: parent.top
+            topMargin: parent.height * 0.18
+        }
+        spacing: 6
+
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            id: clockTime
+            text: Qt.formatTime(new Date(), "hh:mm")
+            color: "#{{ stripHash (token "text.primary") }}"
+            font.pixelSize: 72
+            font.weight: Font.Light
+            Timer {
+                interval: 1000; running: true; repeat: true
+                onTriggered: {
+                    clockTime.text = Qt.formatTime(new Date(), "hh:mm")
+                    clockDate.text = Qt.formatDate(new Date(), "dddd, MMMM d")
+                }
+            }
+        }
+        Text {
+            id: clockDate
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: Qt.formatDate(new Date(), "dddd, MMMM d")
+            color: "#{{ stripHash (token "text.secondary") }}"
+            font.pixelSize: 16
+            font.weight: Font.Regular
+        }
+    }
+
+    // ── Login Card ──
+    Rectangle {
+        id: loginCard
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: 48
+        width:  360
+        height: cardContent.implicitHeight + 56
+        radius: {{ token "radius.xl" }}
+        color:  "{{ hexToQtARGB (token "background.base") "0.82" }}"
+
+        ColumnLayout {
+            id: cardContent
+            anchors {
+                top:    parent.top
+                left:   parent.left
+                right:  parent.right
+                margins: 28
+            }
+            spacing: 14
+
+            // Avatar
+            Rectangle {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.topMargin: 8
+                width: 72; height: 72; radius: 36
+                color: "#{{ stripHash (token "background.overlay") }}"
+
+                Text {
+                    anchors.centerIn: parent
+                    text: {
+                        var n = userList.currentItem ? userList.currentItem.name : "A"
+                        return n.length > 0 ? n[0].toUpperCase() : "A"
+                    }
+                    color: "#{{ stripHash (token "text.primary") }}"
+                    font.pixelSize: 28
+                    font.weight: Font.Medium
+                }
+            }
+
+            // Username
+            Text {
+                Layout.alignment: Qt.AlignHCenter
+                text: userList.currentItem ? userList.currentItem.name : ""
+                color: "#{{ stripHash (token "text.primary") }}"
+                font.pixelSize: 15
+                font.weight: Font.Medium
+            }
+
+            // Password field
+            Rectangle {
+                Layout.fillWidth: true
+                height: 44
+                radius: {{ token "radius.md" }}
+                color:  "{{ hexToQtARGB (token "background.base") "0.07" }}"
+                border.color: passField.activeFocus ? "#{{ stripHash (token "accent.default") }}" : "{{ token "border.subtleAlpha" }}"
+                border.width: passField.activeFocus ? 1.5 : 1
+
+                Behavior on border.color { ColorAnimation { duration: 150 } }
+
+                Text {
+                    visible: passField.text.length === 0 && !passField.activeFocus
+                    anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: 14 }
+                    text: "Password"
+                    color: "#{{ stripHash (token "text.disabled") }}"
+                    font.pixelSize: 14
+                }
+
+                TextInput {
+                    id: passField
+                    anchors {
+                        left: parent.left; right: parent.right
+                        verticalCenter: parent.verticalCenter
+                        leftMargin: 14; rightMargin: 14
+                    }
+                    echoMode: TextInput.Password
+                    color: "#{{ stripHash (token "text.primary") }}"
+                    font.pixelSize: 14
+                    passwordCharacter: "•"
+                    Keys.onReturnPressed: doLogin()
+                    Keys.onEnterPressed:  doLogin()
+                }
+            }
+
+            // Error
+            Text {
+                id: errorMsg
+                Layout.fillWidth: true
+                text: ""
+                color: "#{{ stripHash (token "semantic.destructive") }}"
+                font.pixelSize: 12
+                horizontalAlignment: Text.AlignHCenter
+                visible: text.length > 0
+                wrapMode: Text.WordWrap
+            }
+
+            // Login button
+            Rectangle {
+                id: loginBtn
+                Layout.fillWidth: true
+                height: 44
+                radius: {{ token "radius.md" }}
+                color:  loginArea.pressed ? "#{{ stripHash (token "accent.active") }}"
+                        : loginArea.containsMouse ? "#{{ stripHash (token "accent.hover") }}"
+                        : "#{{ stripHash (token "accent.default") }}"
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "Sign In"
+                    color: "#{{ stripHash (token "text.onAccent") }}"
+                    font.pixelSize: 14
+                    font.weight: Font.Medium
+                }
+                MouseArea {
+                    id: loginArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: doLogin()
+                }
+                Behavior on color { ColorAnimation { duration: 120 } }
+            }
+        }
+    }
+
+    // ── Bottom bar: Session + Power ──
+    RowLayout {
+        anchors {
+            bottom: parent.bottom; bottomMargin: 32
+            left:   parent.left;  leftMargin:   32
+            right:  parent.right; rightMargin:  32
+        }
+        spacing: 8
+
+        ComboBox {
+            id: sessionCombo
+            model: sessionModel
+            textRole: "name"
+            implicitWidth: 160
+            background: Rectangle {
+                radius: {{ token "radius.sm" }}
+                color: "{{ token "border.subtleAlpha" }}"
+                border.color: "{{ token "border.defaultAlpha" }}"
+            }
+            contentItem: Text {
+                leftPadding: 10
+                text: sessionCombo.displayText
+                color: "#{{ stripHash (token "text.secondary") }}"
+                font.pixelSize: 12
+                verticalAlignment: Text.AlignVCenter
+            }
+        }
+
+        Item { Layout.fillWidth: true }
+
+        Repeater {
+            model: [
+                { icon: "⏾",  action: function() { sddm.suspend()  } },
+                { icon: "↺",  action: function() { sddm.reboot()   } },
+                { icon: "⏻",  action: function() { sddm.powerOff() } }
+            ]
+            delegate: Rectangle {
+                width: 32; height: 32; radius: 16
+                color: pw.containsMouse ? "{{ token "border.defaultAlpha" }}" : "{{ token "border.subtleAlpha" }}"
+                Text { anchors.centerIn: parent; text: modelData.icon; color: "#{{ stripHash (token "text.secondary") }}"; font.pixelSize: 14 }
+                MouseArea {
+                    id: pw; anchors.fill: parent; hoverEnabled: true
+                    onClicked: modelData.action()
+                }
+                Behavior on color { ColorAnimation { duration: 120 } }
+            }
+        }
+    }
+
+    // ── SDDM wiring ──
+    function doLogin() {
+        errorMsg.text = ""
+        if (passField.text.length === 0) return
+        sddm.login(
+            userList.currentItem ? userList.currentItem.name : "",
+            passField.text,
+            sessionCombo.currentIndex
+        )
+    }
+
+    Connections {
+        target: sddm
+        function onLoginFailed()    { errorMsg.text = "Incorrect password"; passField.text = ""; passField.forceActiveFocus() }
+        function onLoginSucceeded() { errorMsg.text = "" }
+    }
+
+    UserModel    { id: userList }
+    SessionModel { id: sessionModel }
+
+    Component.onCompleted: passField.forceActiveFocus()
+}

@@ -1,0 +1,14 @@
+{
+  "_comment": "Minimal preset: no blur, sharp corners, solid backgrounds. Best for weak GPUs or minimal aesthetic.",
+  "radius.window":  "8",
+  "radius.md":      "6",
+  "radius.lg":      "8",
+  "radius.xl":      "10",
+  "blur.panel":     "0",
+  "blur.menu":      "0",
+  "blur.window":    "0",
+  "panel.opacity":  "1.0",
+  "menu.opacity":   "1.0",
+  "window.opacity": "1.0",
+  "shadow.window":  "0 8px 24px rgba(0,0,0,0.50)"
+}
