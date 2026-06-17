@@ -1,10 +1,16 @@
 [Effect-blur]
-BlurStrength=7
+BlurStrength=9
 NoiseStrength=0
+Saturation=95
 WindowBlurBehindEnabled=true
 
 [Plugins]
 blurEnabled=true
+forceblurEnabled=false
+overviewEnabled=true
+slideEnabled=true
+roundcornersEnabled=false
+wobblywindowsEnabled=false
 
 [Compositing]
 Enabled=true
