@@ -1,0 +1,11 @@
+[Plugins]
+blurEnabled=false
+forceblurEnabled=true
+
+[Effect-forceblur]
+BlurStrength=9
+NoiseStrength=0
+Saturation=90
+WindowClasses=
+ExcludeWindowClasses=krunner lattedock
+RoundedCorners=false

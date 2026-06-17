@@ -1,0 +1,12 @@
+{
+  "name": "plasma",
+  "description": "Plasma 内置浮动面板，60px 高，圆角磨砂玻璃，零额外依赖",
+  "category": "dock",
+  "default": true,
+  "aur_package": "",
+  "install_hint": "",
+  "detect": {},
+  "conflicts": ["latte"],
+  "kwin_enable":  [],
+  "kwin_disable": []
+}

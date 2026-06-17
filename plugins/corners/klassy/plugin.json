@@ -1,0 +1,12 @@
+{
+  "name": "klassy",
+  "description": "Klassy 装饰层圆角（CornerRadius=16），适用所有有标题栏的窗口",
+  "category": "corners",
+  "default": true,
+  "aur_package": "",
+  "install_hint": "",
+  "detect": {},
+  "conflicts": [],
+  "kwin_enable":  [],
+  "kwin_disable": ["roundcornersEnabled"]
+}

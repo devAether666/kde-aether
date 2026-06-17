@@ -1,0 +1,12 @@
+{
+  "name": "native",
+  "description": "原生 KWin 模糊：面板/菜单/通知自动模糊，无需额外依赖",
+  "category": "blur",
+  "default": true,
+  "aur_package": "",
+  "install_hint": "",
+  "detect": {},
+  "conflicts": ["forceblur"],
+  "kwin_enable":  ["blurEnabled"],
+  "kwin_disable": ["forceblurEnabled"]
+}

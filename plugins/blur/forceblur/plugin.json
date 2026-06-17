@@ -1,0 +1,15 @@
+{
+  "name": "forceblur",
+  "description": "强制所有窗口模糊 (vibrancy)，需要 kwin-effects-forceblur",
+  "category": "blur",
+  "default": false,
+  "aur_package": "kwin-effects-forceblur",
+  "install_hint": "yay -S kwin-effects-forceblur",
+  "detect": {
+    "kwin_effect_dir": "/usr/lib/qt6/plugins/kwin/effects/plugins/",
+    "kwin_effect_so": "forceblur"
+  },
+  "conflicts": ["native"],
+  "kwin_enable":  ["forceblurEnabled"],
+  "kwin_disable": ["blurEnabled"]
+}

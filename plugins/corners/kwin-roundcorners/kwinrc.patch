@@ -1,0 +1,7 @@
+[Plugins]
+roundcornersEnabled=true
+
+[Effect-roundcorners]
+Radius=16
+ExcludeMatching=true
+ExcludeList=lattedock plasmashell

@@ -1,0 +1,14 @@
+{
+  "name": "latte",
+  "description": "Latte Dock — macOS 风格底部 Dock，图标放大动效，浮动悬停，需要 latte-dock",
+  "category": "dock",
+  "default": false,
+  "aur_package": "latte-dock",
+  "install_hint": "yay -S latte-dock",
+  "detect": {
+    "binary": "latte-dock"
+  },
+  "conflicts": ["plasma"],
+  "kwin_enable":  [],
+  "kwin_disable": []
+}

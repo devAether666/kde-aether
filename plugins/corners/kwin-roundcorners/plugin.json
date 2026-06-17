@@ -1,0 +1,15 @@
+{
+  "name": "kwin-roundcorners",
+  "description": "KWin 合成层圆角，对所有窗口生效（含无边框/Electron/GTK），需要 kwin-effects-rounded-corners",
+  "category": "corners",
+  "default": false,
+  "aur_package": "kwin-effects-rounded-corners",
+  "install_hint": "yay -S kwin-effects-rounded-corners",
+  "detect": {
+    "kwin_effect_dir": "/usr/lib/qt6/plugins/kwin/effects/plugins/",
+    "kwin_effect_so": "roundedwindows"
+  },
+  "conflicts": [],
+  "kwin_enable":  ["roundcornersEnabled"],
+  "kwin_disable": []
+}
