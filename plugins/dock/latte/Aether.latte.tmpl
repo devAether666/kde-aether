@@ -1,0 +1,36 @@
+[Containments][1]
+activityId=
+formfactor=2
+immutability=1
+lastScreen=0
+location=4
+plugin=org.kde.latte.containment
+wallpaper=
+
+[Containments][1][Applets][2]
+immutability=1
+plugin=org.kde.plasma.icontasks
+
+[Containments][1][Applets][3]
+immutability=1
+plugin=org.kde.plasma.systemtray
+
+[Containments][1][Configuration]
+PreloadWeight=0
+
+[Containments][1][Configuration][General]
+iconSize={{ token "dock.icon.size" }}
+zoomFactor={{ token "latte.zoom" }}
+backgroundOpacity={{ intPct (token "panel.opacity") }}
+blurEnabled=true
+shadowOpacity=50
+shadowColor=#000000
+screenEdgeMargin={{ token "dock.screen.margin" }}
+floatingInMaximize=false
+alignment=10
+lengthMode=0
+maxLength=90
+iconMargin={{ token "dock.icon.margin" }}
+
+[General]
+version=3
