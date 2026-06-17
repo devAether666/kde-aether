@@ -19,16 +19,18 @@ type PluginDetect struct {
 
 // PluginDef describes one optional enhancement plugin.
 type PluginDef struct {
-	Name        string       `json:"name"`
-	Description string       `json:"description"`
-	Category    string       `json:"category"`
-	Default     bool         `json:"default"`
-	AURPackage  string       `json:"aur_package"`
-	InstallHint string       `json:"install_hint"`
-	Detect      PluginDetect `json:"detect"`
-	Conflicts   []string     `json:"conflicts"`
-	KwinEnable  []string     `json:"kwin_enable"`
-	KwinDisable []string     `json:"kwin_disable"`
+	Name           string       `json:"name"`
+	Description    string       `json:"description"`
+	Category       string       `json:"category"`
+	Default        bool         `json:"default"`
+	AURPackage     string       `json:"aur_package"`
+	InstallHint    string       `json:"install_hint"`
+	Plasma6Compat  *bool        `json:"plasma6_compat"` // nil = unknown, false = incompatible
+	Plasma6Note    string       `json:"plasma6_note"`
+	Detect         PluginDetect `json:"detect"`
+	Conflicts      []string     `json:"conflicts"`
+	KwinEnable     []string     `json:"kwin_enable"`
+	KwinDisable    []string     `json:"kwin_disable"`
 }
 
 // LoadPlugins scans pluginsDir recursively for plugin.json files.
@@ -101,7 +103,14 @@ func SelectPlugin(plugins []PluginDef, category, flagVal string, nonInteractive 
 	// CLI flag takes priority
 	if flagVal != "" {
 		if p, ok := byName[flagVal]; ok {
-			return p
+			if p.Plasma6Compat != nil && !*p.Plasma6Compat {
+				fmt.Fprintf(os.Stderr, "  warning: --%s=%s 在 Plasma 6 下不兼容，回退到默认策略。\n", category, flagVal)
+				if p.Plasma6Note != "" {
+					fmt.Fprintf(os.Stderr, "  %s\n", p.Plasma6Note)
+				}
+			} else {
+				return p
+			}
 		}
 	}
 
@@ -126,12 +135,18 @@ func PrintPluginsTable(plugins []PluginDef) {
 	for _, p := range plugins {
 		status := "○ not installed"
 		hint := p.InstallHint
-		if p.Default {
+		if p.Plasma6Compat != nil && !*p.Plasma6Compat {
+			status = "✗ Plasma 6 incompatible"
+			hint = ""
+		} else if p.Default {
 			status = "● active (default)"
 			hint = ""
 		} else if IsInstalled(p) {
 			status = "✓ installed"
 		}
 		fmt.Printf("%-10s  %-24s  %-22s  %s\n", p.Category, p.Name, status, hint)
+		if p.Plasma6Compat != nil && !*p.Plasma6Compat && p.Plasma6Note != "" {
+			fmt.Printf("%-10s  %-24s  %s\n", "", "", "  ↳ "+p.Plasma6Note)
+		}
 	}
 }

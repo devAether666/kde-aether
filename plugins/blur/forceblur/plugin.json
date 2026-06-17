@@ -5,6 +5,8 @@
   "default": false,
   "aur_package": "kwin-effects-forceblur",
   "install_hint": "yay -S kwin-effects-forceblur",
+  "plasma6_compat": false,
+  "plasma6_note": "kwin-effects-forceblur 依赖 Qt5/Plasma5 API，在 Plasma 6 下无法编译。请改用 --blur=native（默认）。",
   "detect": {
     "kwin_effect_dir": "/usr/lib/qt6/plugins/kwin/effects/plugins/",
     "kwin_effect_so": "forceblur"

@@ -5,6 +5,8 @@
   "default": false,
   "aur_package": "latte-dock",
   "install_hint": "yay -S latte-dock",
+  "plasma6_compat": false,
+  "plasma6_note": "latte-dock 项目已停止维护，不支持 Plasma 6。请改用 --dock=plasma（默认），使用 Plasma 自带浮动面板。",
   "detect": {
     "binary": "latte-dock"
   },
