@@ -166,7 +166,6 @@ func ApplySystemSettings(s SystemSettings) {
 		// ── KWin Effects ──
 		{"kwinrc", "Plugins", "overviewEnabled", "true"},
 		{"kwinrc", "Plugins", "slideEnabled", "true"},
-		{"kwinrc", "Plugins", "blurEnabled", "true"},
 		{"kwinrc", "Plugins", "wobblywindowsEnabled", "false"},
 		{"kwinrc", "Compositing", "AnimationSpeed", s.AnimSpeed},
 		{"kwinrc", "Effect-blur", "BlurStrength", "8"},

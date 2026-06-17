@@ -38,6 +38,8 @@ func main() {
 		err = cmdInstall(os.Args[2:])
 	case "uninstall":
 		err = cmdUninstall(os.Args[2:])
+	case "plugins":
+		err = cmdPlugins(os.Args[2:])
 	case "help", "-h", "--help":
 		printUsage()
 	default:
@@ -363,7 +365,22 @@ func cmdInstall(args []string) error {
 	apply := fs.Bool("apply", true, "apply theme to KDE after installing")
 	variant := fs.String("variant", "dark", "theme variant: dark|light")
 	accent := fs.String("accent", "blue", "accent color: blue|green|purple")
+	blurFlag := fs.String("blur", "", "blur strategy: native|forceblur (default: auto-detect)")
+	cornersFlag := fs.String("corners", "", "corners strategy: klassy|kwin-roundcorners (default: auto-detect)")
+	dockFlag := fs.String("dock", "", "dock strategy: plasma|latte (default: auto-detect)")
+	nonInteractive := fs.Bool("non-interactive", false, "skip interactive prompts, use defaults")
 	fs.Parse(args)
+
+	// Load and select plugins
+	pluginList, err := installer.LoadPlugins("plugins")
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "  warning: load plugins: %v\n", err)
+		pluginList = nil
+	}
+	blurPlugin := installer.SelectPlugin(pluginList, "blur", *blurFlag, *nonInteractive)
+	cornersPlugin := installer.SelectPlugin(pluginList, "corners", *cornersFlag, *nonInteractive)
+	dockPlugin := installer.SelectPlugin(pluginList, "dock", *dockFlag, *nonInteractive)
+	fmt.Printf("  blur=%s  corners=%s  dock=%s\n", blurPlugin.Name, cornersPlugin.Name, dockPlugin.Name)
 
 	fmt.Println("Building...")
 	if err := cmdBuild([]string{"-variant", *variant, "-accent", *accent}); err != nil {
@@ -386,6 +403,10 @@ func cmdInstall(args []string) error {
 		fmt.Fprintf(os.Stderr, "  warning: gtk install: %v\n", err)
 	}
 	installer.InstallKlassy(distDir, themeName)
+	fmt.Println("\nActivating Klassy decoration...")
+	if err := installer.ActivateKlassy(distDir, themeName); err != nil {
+		fmt.Fprintf(os.Stderr, "  warning: activate klassy: %v\n", err)
+	}
 	installer.InstallKonsole(distDir, themeName)
 	installer.InstallKate(distDir, themeName)
 
@@ -397,6 +418,24 @@ func cmdInstall(args []string) error {
 		if err := installer.ApplyKWinPatch(filepath.Join("src", "kwin", "kwinrc-patch")); err != nil {
 			fmt.Fprintf(os.Stderr, "  warning: kwin patch: %v\n", err)
 		}
+
+		// Apply strategy-specific kwinrc patches (must run AFTER ApplySystemSettings)
+		fmt.Println("\nApplying plugin patches...")
+		if err := installer.ApplyPluginPatch("plugins", "blur", blurPlugin.Name); err != nil {
+			fmt.Fprintf(os.Stderr, "  warning: blur patch: %v\n", err)
+		}
+		if err := installer.ApplyPluginPatch("plugins", "corners", cornersPlugin.Name); err != nil {
+			fmt.Fprintf(os.Stderr, "  warning: corners patch: %v\n", err)
+		}
+
+		// Latte dock install
+		if dockPlugin.Name == "latte" {
+			fmt.Println("\nInstalling Latte Dock layout...")
+			if err := installer.InstallLatte(distDir); err != nil {
+				fmt.Fprintf(os.Stderr, "  warning: latte: %v\n", err)
+			}
+		}
+
 		if err := installer.ApplyKvantumTheme(themeName); err != nil {
 			fmt.Fprintf(os.Stderr, "  warning: kvantum: %v\n", err)
 		}
@@ -429,6 +468,15 @@ func cmdUninstall(_ []string) error {
 	return installer.Uninstall()
 }
 
+func cmdPlugins(_ []string) error {
+	pluginList, err := installer.LoadPlugins("plugins")
+	if err != nil {
+		return fmt.Errorf("load plugins: %w", err)
+	}
+	installer.PrintPluginsTable(pluginList)
+	return nil
+}
+
 func capitalize(s string) string {
 	if s == "" {
 		return s
@@ -445,6 +493,7 @@ Commands:
   config      Manage user token overrides
   install     Build + install theme to KDE + apply system settings
   uninstall   Remove all installed Aether theme files
+  plugins     List available enhancement plugins and their install status
 
 Build flags:
   -variant    dark|light          (default: dark)
@@ -456,6 +505,10 @@ Install flags:
   -variant    dark|light          (default: dark)
   -accent     blue|green|purple   (default: blue)
   -apply      true|false          apply to live KDE session (default: true)
+  -blur        native|forceblur         blur strategy (default: auto-detect)
+  -corners     klassy|kwin-roundcorners  corners strategy (default: auto-detect)
+  -dock        plasma|latte             dock strategy (default: auto-detect)
+  -non-interactive                      skip interactive prompts
 
 Config flags:
   -list       Show all configurable tokens with defaults
@@ -480,5 +533,8 @@ Examples:
   aether config -list
   aether install
   aether install -variant light -accent green
+  aether install -blur native -corners klassy -dock plasma
+  aether install -non-interactive
+  aether plugins
 `)
 }
