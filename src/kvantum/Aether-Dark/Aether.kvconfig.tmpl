@@ -16,7 +16,7 @@ tooltip_delay=-1
 tooltip_size=0
 composite=true
 menu_shadow_depth=6
-menu_blur_radius=2
+menu_blur_radius=20
 spread_menuitems=false
 progressbar_animation=false
 progressbar_animation_frames=20
@@ -28,8 +28,8 @@ autoRaise_buttons=false
 no_window_pattern=false
 groups_label=false
 fill_rubberband=false
-reduce_window_opacity=0
-reduce_menu_opacity=0
+reduce_window_opacity={{ reduceOpacity (token "window.opacity") }}
+reduce_menu_opacity={{ reduceOpacity (token "menu.opacity") }}
 small_icon_size=16
 large_icon_size=32
 button_icon_size=16
@@ -118,13 +118,13 @@ indicator.size=16
 text.margin=4
 
 [ScrollBar]
-frame=true
-frame.element=ScrollBarGroove
+frame=false
 interior=true
 interior.element=ScrollBarGroove
 slider.element=ScrollBarSlider
 slider.width=6
-min_slider_height=24
+min_slider_height=40
+groove_color=#00000000
 
 [Slider]
 frame=true
@@ -206,12 +206,17 @@ min_height=24
 [ToolTip]
 frame=true
 frame.element=ToolTip
-frame.top=6
-frame.bottom=6
-frame.left=8
-frame.right=8
+frame.top=8
+frame.bottom=8
+frame.left=12
+frame.right=12
 interior=true
 interior.element=ToolTip
+text.margin=6
+text.margin.top=4
+text.margin.bottom=4
+text.margin.left=8
+text.margin.right=8
 
 [ItemView]
 frame=false
@@ -224,3 +229,15 @@ frame=false
 interior=true
 interior.element=GroupBox
 text.bold=false
+
+[ToolBar]
+frame=false
+interior=false
+
+[Separator]
+frame=false
+interior=false
+
+[StatusBar]
+frame=false
+interior=false
