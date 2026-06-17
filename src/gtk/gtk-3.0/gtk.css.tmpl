@@ -193,3 +193,16 @@ statusbar               { background-color: {{ hexToRGBA (token "surface.statusb
 .info                   { background-color: {{ token "status.infoBg" }}; color: {{ token "info" }}; }
 .warning                { background-color: {{ token "status.warningBg" }}; color: {{ token "warning" }}; }
 .error                  { background-color: {{ token "status.errorBg" }}; color: {{ token "destructive" }}; }
+
+/* ── Separator & Sidebar divider elimination ── */
+separator {
+    opacity: 0;
+    min-height: 0;
+    min-width: 0;
+}
+.sidebar row:not(:last-child) {
+    border-bottom: none;
+}
+list row:not(:last-child) {
+    border-bottom: none;
+}
