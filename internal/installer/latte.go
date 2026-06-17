@@ -5,7 +5,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"strings"
 	"time"
 
 	"aether.dev/kde/internal/renderer"
@@ -58,7 +57,7 @@ func InstallLatte(distDir string) error {
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Start(); err != nil {
-		printLatteFallback(dst)
+		printLatteFallback(dst, resolved["dock.icon.size"])
 		return nil
 	}
 	// Give Latte a moment to start before printing the next message
@@ -68,14 +67,11 @@ func InstallLatte(distDir string) error {
 	return nil
 }
 
-func printLatteFallback(layoutPath string) {
+func printLatteFallback(layoutPath, iconSize string) {
 	fmt.Fprintln(os.Stderr, "  warning: latte-dock --import-layout failed.")
 	fmt.Println("  Fallback — configure Latte manually:")
 	fmt.Printf("    1. Run: latte-dock\n")
 	fmt.Printf("    2. Right-click dock → Layouts → Import from file: %s\n", layoutPath)
-	fmt.Printf("    3. Set icon size to %s, zoom 1.2x in dock settings\n", "52")
+	fmt.Printf("    3. Set icon size to %s, zoom 1.2x in dock settings\n", iconSize)
 	fmt.Println("    4. Right-click any old Plasma bottom panel → Remove Panel")
 }
-
-// latteTokenImport ensures tokens and renderer packages are imported.
-var _ = strings.ToLower
