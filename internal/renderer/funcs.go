@@ -66,6 +66,24 @@ func MakeFuncs(t tokens.TokenMap) template.FuncMap {
 			return fmt.Sprintf("Qt.rgba(%.3f,%.3f,%.3f,%s)",
 				float64(r)/255, float64(g)/255, float64(b)/255, alpha)
 		},
+		// intPct converts an opacity float string ("0.88") to an integer percent string ("88").
+		// Used where config fields expect 0–100 integers (Klassy BackgroundOpacity, Latte backgroundOpacity).
+		"intPct": func(s string) (string, error) {
+			f, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
+			if err != nil {
+				return "", fmt.Errorf("intPct: %w", err)
+			}
+			return strconv.Itoa(int(math.Round(f * 100))), nil
+		},
+		// reduceOpacity converts an opacity float ("0.75") to a Kvantum reduce_*_opacity value ("25").
+		// Kvantum stores opacity reduction as percent removed: 100 - (opacity*100).
+		"reduceOpacity": func(s string) (string, error) {
+			f, err := strconv.ParseFloat(strings.TrimSpace(s), 64)
+			if err != nil {
+				return "", fmt.Errorf("reduceOpacity: %w", err)
+			}
+			return strconv.Itoa(int(math.Round((1 - f) * 100))), nil
+		},
 	}
 }
 

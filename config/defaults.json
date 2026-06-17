@@ -1,11 +1,19 @@
 {
   "_comment": "All user-configurable tokens with their default values. Copy to user.json and edit.",
 
-  "radius.window":  "12",
+  "blur.strategy":    "native",
+  "corners.strategy": "klassy",
+  "dock.strategy":    "plasma",
+
+  "radius.window":  "16",
+  "radius.dialog":  "14",
+  "radius.menu":    "12",
+  "radius.tooltip":  "8",
+  "radius.notify":  "14",
   "radius.sm":       "6",
   "radius.md":      "10",
-  "radius.lg":      "14",
-  "radius.xl":      "18",
+  "radius.lg":      "16",
+  "radius.xl":      "22",
 
   "blur.panel":     "32",
   "blur.menu":      "48",
@@ -17,11 +25,16 @@
   "menu.opacity":   "0.75",
   "window.opacity": "0.88",
 
-  "titlebar.height":          "32",
-  "titlebar.height.maximized":"28",
-  "traffic.size":             "14",
-  "traffic.spacing":           "8",
-  "traffic.margin.left":      "12",
+  "titlebar.height":           "32",
+  "titlebar.height.maximized": "28",
+  "traffic.size":              "16",
+  "traffic.spacing":           "12",
+  "traffic.margin.left":       "12",
+
+  "dock.icon.size":     "52",
+  "dock.icon.margin":    "8",
+  "latte.zoom":        "1.2",
+  "dock.screen.margin":  "8",
 
   "shadow.window":   "0 24px 64px rgba(0,0,0,0.65)",
   "shadow.panel":    "0 8px 32px rgba(0,0,0,0.50)",

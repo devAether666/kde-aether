@@ -57,3 +57,61 @@ func TestStripHash(t *testing.T) {
 		t.Errorf("stripHash(no hash) = %q, want 0A84FF", got)
 	}
 }
+
+func TestIntPct(t *testing.T) {
+	cases := []struct {
+		input string
+		want  string
+	}{
+		{"0.88", "88"},
+		{"0.72", "72"},
+		{"0.75", "75"},
+		{"1.0", "100"},
+		{"0.0", "0"},
+		{"0.999", "100"},
+	}
+	funcs := renderer.MakeFuncs(tokens.TokenMap{})
+	intPct := funcs["intPct"].(func(string) (string, error))
+	for _, c := range cases {
+		got, err := intPct(c.input)
+		if err != nil {
+			t.Errorf("intPct(%q) error: %v", c.input, err)
+			continue
+		}
+		if got != c.want {
+			t.Errorf("intPct(%q) = %q, want %q", c.input, got, c.want)
+		}
+	}
+}
+
+func TestIntPctInvalid(t *testing.T) {
+	funcs := renderer.MakeFuncs(tokens.TokenMap{})
+	intPct := funcs["intPct"].(func(string) (string, error))
+	if _, err := intPct("not-a-number"); err == nil {
+		t.Error("intPct(not-a-number) expected error, got nil")
+	}
+}
+
+func TestReduceOpacity(t *testing.T) {
+	cases := []struct {
+		input string
+		want  string
+	}{
+		{"0.75", "25"},
+		{"0.88", "12"},
+		{"1.0", "0"},
+		{"0.0", "100"},
+	}
+	funcs := renderer.MakeFuncs(tokens.TokenMap{})
+	reduceOpacity := funcs["reduceOpacity"].(func(string) (string, error))
+	for _, c := range cases {
+		got, err := reduceOpacity(c.input)
+		if err != nil {
+			t.Errorf("reduceOpacity(%q) error: %v", c.input, err)
+			continue
+		}
+		if got != c.want {
+			t.Errorf("reduceOpacity(%q) = %q, want %q", c.input, got, c.want)
+		}
+	}
+}
