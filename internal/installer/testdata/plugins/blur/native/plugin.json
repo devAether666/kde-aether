@@ -1,0 +1,12 @@
+{
+  "name": "native",
+  "description": "test native blur",
+  "category": "blur",
+  "default": true,
+  "aur_package": "",
+  "install_hint": "",
+  "detect": {},
+  "conflicts": ["forceblur"],
+  "kwin_enable": ["blurEnabled"],
+  "kwin_disable": ["forceblurEnabled"]
+}

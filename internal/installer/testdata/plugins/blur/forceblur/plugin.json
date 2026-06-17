@@ -1,0 +1,12 @@
+{
+  "name": "forceblur",
+  "description": "test forceblur",
+  "category": "blur",
+  "default": false,
+  "aur_package": "kwin-effects-forceblur",
+  "install_hint": "yay -S kwin-effects-forceblur",
+  "detect": {"binary": "nonexistent-binary-xyz"},
+  "conflicts": ["native"],
+  "kwin_enable": ["forceblurEnabled"],
+  "kwin_disable": ["blurEnabled"]
+}
