@@ -30,6 +30,13 @@ formfactor=2
 location=4
 plugin=org.kde.panel
 
+[Containments][196][Applets][200]
+formfactor=2
+plugin=org.kde.plasma.systemtray
+
+[Containments][196][General]
+formfactor=2
+
 [Containments][239]
 formfactor=2
 location=4
@@ -37,6 +44,6 @@ plugin=org.kde.panel
 `
 	ids := PanelContainmentIDs([]byte(src))
 	if len(ids) != 2 || ids[0] != "196" || ids[1] != "239" {
-		t.Fatalf("got %v want [196 239]", ids)
+		t.Fatalf("got %v want [196 239] (nested [Applets]/[General] formfactor=2 must be ignored)", ids)
 	}
 }

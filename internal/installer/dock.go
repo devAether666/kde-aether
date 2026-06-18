@@ -28,20 +28,24 @@ func PanelContainmentIDs(data []byte) []string {
 	scanner := bufio.NewScanner(strings.NewReader(string(data)))
 	for scanner.Scan() {
 		line := strings.TrimSpace(scanner.Text())
-		// A top-level containment header looks like [Containments][196]
-		if strings.HasPrefix(line, "[Containments][") && strings.HasSuffix(line, "]") &&
-			!strings.Contains(line[len("[Containments]"):], "][Applets]") {
-			inner := strings.TrimSuffix(strings.TrimPrefix(line, "[Containments]["), "]")
-			if !strings.Contains(inner, "[") { // exclude nested groups
-				curID = inner
-			} else {
-				curID = ""
+		if strings.HasPrefix(line, "[") {
+			// Any new section header ends the previous scope. Only a top-level
+			// [Containments][N] header (no nested [..] groups like [Applets] or
+			// [General]) opens a new panel-candidate scope. Resetting on every
+			// header prevents a formfactor line in a nested/other section from
+			// being attributed to the wrong containment.
+			curID = ""
+			if strings.HasPrefix(line, "[Containments][") && strings.HasSuffix(line, "]") {
+				inner := strings.TrimSuffix(strings.TrimPrefix(line, "[Containments]["), "]")
+				if !strings.Contains(inner, "[") {
+					curID = inner
+				}
 			}
 			continue
 		}
 		if curID != "" && line == "formfactor=2" {
 			ids = append(ids, curID)
-			curID = "" // counted; avoid duplicate if formfactor repeats
+			curID = "" // counted; avoid double-count
 		}
 	}
 	return ids
@@ -72,6 +76,9 @@ func ApplyDock(dryRun bool) error {
 	if err := os.WriteFile(rc+".aether.bak", data, 0644); err != nil {
 		return fmt.Errorf("backup appletsrc: %w", err)
 	}
+	// Only floating + thickness are reliable panel-General keys for a live
+	// patch. iconSize (per-applet, on icontasks) and alignment are applied by
+	// the look-and-feel layout.js on a fresh install, not force-patched here.
 	for _, id := range ids {
 		_ = runCmd("kwriteconfig6", "--file", rc,
 			"--group", "Containments", "--group", id, "--group", "General",
