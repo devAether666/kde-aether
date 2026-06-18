@@ -40,6 +40,10 @@ func main() {
 		err = cmdUninstall(os.Args[2:])
 	case "plugins":
 		err = cmdPlugins(os.Args[2:])
+	case "doctor":
+		if installer.RunDoctor() > 0 {
+			os.Exit(2)
+		}
 	case "help", "-h", "--help":
 		printUsage()
 	default:
@@ -494,6 +498,7 @@ Commands:
   install     Build + install theme to KDE + apply system settings
   uninstall   Remove all installed Aether theme files
   plugins     List available enhancement plugins and their install status
+  doctor      Verify Aether is activated on the live session
 
 Build flags:
   -variant    dark|light          (default: dark)
