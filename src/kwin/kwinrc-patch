@@ -1,12 +1,20 @@
+# Better-Blur (kwin-effects-glass) reuses plugin id kwin_effect_blur and the
+# [Effect-blur] group. It provides anti-aliased rounded corners + frosted blur.
 [Effect-blur]
-BlurStrength=9
+BlurStrength=12
 NoiseStrength=0
-Saturation=95
 WindowBlurBehindEnabled=true
+TopCornerRadius=12
+BottomCornerRadius=12
+MenuCornerRadius=10
+DockCornerRadius=16
+UseDeclaredCornerRadius=true
+DynamicCorners=false
+RoundCornersOfMaximizedWindows=false
+BlurDecorations=true
 
 [Plugins]
 blurEnabled=true
-forceblurEnabled=false
 overviewEnabled=true
 slideEnabled=true
 roundcornersEnabled=false
