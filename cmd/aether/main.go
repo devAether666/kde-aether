@@ -373,6 +373,8 @@ func cmdInstall(args []string) error {
 	cornersFlag := fs.String("corners", "", "corners strategy: klassy|kwin-roundcorners (default: auto-detect)")
 	dockFlag := fs.String("dock", "", "dock strategy: plasma|latte (default: auto-detect)")
 	nonInteractive := fs.Bool("non-interactive", false, "skip interactive prompts, use defaults")
+	noDeps := fs.Bool("no-deps", false, "skip automatic dependency installation")
+	dryRun := fs.Bool("dry-run", false, "print actions without changing anything")
 	fs.Parse(args)
 
 	// Load and select plugins
@@ -385,6 +387,15 @@ func cmdInstall(args []string) error {
 	cornersPlugin := installer.SelectPlugin(pluginList, "corners", *cornersFlag, *nonInteractive)
 	dockPlugin := installer.SelectPlugin(pluginList, "dock", *dockFlag, *nonInteractive)
 	fmt.Printf("  blur=%s  corners=%s  dock=%s\n", blurPlugin.Name, cornersPlugin.Name, dockPlugin.Name)
+
+	fmt.Println("Checking dependencies...")
+	required := []string{"kvantum"}
+	if blurPlugin.Name == "forceblur" || *blurFlag == "" {
+		required = append(required, "kwin-effects-glass-git")
+	}
+	if err := installer.EnsurePackages(required, *noDeps, *dryRun); err != nil {
+		fmt.Fprintf(os.Stderr, "  warning: deps: %v\n", err)
+	}
 
 	fmt.Println("Building...")
 	if err := cmdBuild([]string{"-variant", *variant, "-accent", *accent}); err != nil {
