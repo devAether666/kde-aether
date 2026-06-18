@@ -288,6 +288,36 @@ func ApplyKvantumTheme(name string) error {
 }
 
 
+func gtkSettingsINI(themeName string) string {
+	return "[Settings]\n" +
+		"gtk-theme-name=" + themeName + "\n" +
+		"gtk-application-prefer-dark-theme=true\n"
+}
+
+// ActivateGTK selects the installed GTK theme for GTK3 + GTK4 apps.
+func ActivateGTK(name string) error {
+	home, _ := os.UserHomeDir()
+	ini := gtkSettingsINI(name)
+	for _, ver := range []string{"gtk-3.0", "gtk-4.0"} {
+		dir := filepath.Join(home, ".config", ver)
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(dir, "settings.ini"), []byte(ini), 0644); err != nil {
+			return err
+		}
+	}
+	// libadwaita/GTK4 honor ~/.config/gtk-4.0/gtk.css; mirror the theme's css there.
+	themeCSS := filepath.Join(home, ".local", "share", "themes", name, "gtk-4.0", "gtk.css")
+	if data, err := os.ReadFile(themeCSS); err == nil {
+		_ = os.WriteFile(filepath.Join(home, ".config", "gtk-4.0", "gtk.css"), data, 0644)
+	}
+	_ = runCmd("gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", name)
+	_ = runCmd("gsettings", "set", "org.gnome.desktop.interface", "color-scheme", "prefer-dark")
+	fmt.Printf("  gtk theme activated → %s\n", name)
+	return nil
+}
+
 func copyFile(src, dst string) error {
 	data, err := os.ReadFile(src)
 	if err != nil {

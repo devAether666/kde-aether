@@ -402,6 +402,9 @@ func cmdInstall(args []string) error {
 	if err := installer.InstallGTK(distDir, themeName); err != nil {
 		fmt.Fprintf(os.Stderr, "  warning: gtk install: %v\n", err)
 	}
+	if err := installer.ActivateGTK(themeName); err != nil {
+		fmt.Fprintf(os.Stderr, "  warning: activate gtk: %v\n", err)
+	}
 	installer.InstallKlassy(distDir, themeName)
 	fmt.Println("\nActivating Klassy decoration...")
 	if err := installer.ActivateKlassy(distDir, themeName); err != nil {
