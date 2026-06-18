@@ -1,6 +1,6 @@
 {
   "_comment": "Your personal overrides. Any token from config/defaults.json can be overridden here. Run ./aether build to apply.",
 
-  "radius.window": "16",
+  "radius.window": "12",
   "blur.panel":    "32"
 }
