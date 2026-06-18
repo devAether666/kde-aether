@@ -56,6 +56,14 @@ screen and regressions go unnoticed.
 ## 2. Goals & non-goals
 
 ### Goals
+- **Full automation — no manual file copying or KCM clicking.** `aether install` performs the
+  whole lifecycle end-to-end: build → deploy `dist/` into every target dir → install missing
+  dependencies (Kvantum, the blur effect) via the detected pkg manager → activate (widgetStyle,
+  themes, effects) → hot-reload (`KWin reconfigure`, restart plasmashell). The **only** manual
+  touchpoints are (a) entering the **sudo password** when system packages/`/usr` writes are
+  required, and (b) the **rare logout** for changes KWin cannot hot-apply. Everything else,
+  including writing `klassyrc` directly (no "import preset" step) and copying SDDM via sudo, is
+  automated. A `--no-deps` flag lets advanced users opt out of automatic package installs.
 - Make the **already-correct** work actually visible (activation), verified on the live desktop.
 - Clean, **anti-aliased**, **unified** rounded corners — no jaggies, consistent radius.
 - Real **frosted-glass blur** on windows, panels, menus, and the dock.
@@ -165,12 +173,36 @@ phase ends with a screenshot proof.
 
 ---
 
+## 4a. Install lifecycle & automation
+
+`aether install` is the single entry point and is **idempotent** (safe to re-run). Order:
+
+1. **Build** — render all templates from tokens into `dist/` (the honest staging mirror).
+2. **Deps** — detect AUR helper (`paru`/`yay`) / `pacman`; for each missing dependency
+   (Kvantum, the Better-Blur effect) run the install command (invokes `sudo`; user types
+   password). Skipped with `--no-deps`; in that case `doctor` reports what's missing.
+3. **Deploy** — copy `dist/` into the real target dirs automatically:
+   `~/.local/share/{plasma/desktop-theme,plasma/look-and-feel,color-schemes,aurorae,icons}`,
+   `~/.config/Kvantum/Aether-Dark/`, `~/.config/{gtk-3.0,gtk-4.0}/`, Konsole/Kate dirs,
+   and write `~/.config/klassyrc` **directly** (no manual KCM import). SDDM to
+   `/usr/share/sddm/themes/` via `sudo` when present.
+4. **Activate** — set `widgetStyle=kvantum`, `ColorScheme`, plasma `Theme`, decoration
+   `theme`, GTK theme, Kvantum `theme=Aether-Dark`, enable+configure the blur effect, disable
+   the built-in blur, remove orphan effect config, apply the dock layout.
+5. **Reload** — `qdbus6 org.kde.KWin /KWin reconfigure`; restart plasmashell if needed;
+   print a one-line note only for the rare change that needs logout.
+6. **Verify** — run `aether doctor`; print the PASS/FAIL table.
+
+Flags: `--no-deps` (skip step 2), `--dry-run` (print actions, change nothing),
+`--variant dark|light`, `--no-dock` (skip dock layout).
+
 ## 5. Components & boundaries
 
 - **`tokens/`** — single source of truth for radius/blur/spacing. One concentric radius scale.
 - **`internal/renderer`** — template funcs (unchanged; reused).
-- **`internal/installer`** — gains: `widgetStyle=kvantum`, GTK activation, effect
-  enable/config, dock patch, and the `doctor` diff. Each apply step idempotent + verifiable.
+- **`internal/installer`** — owns the full lifecycle (§4a): dependency install, `dist/`→target
+  deploy, `widgetStyle=kvantum`, GTK activation, effect enable/config, dock layout, hot-reload,
+  and the `doctor` diff. Each apply step idempotent + verifiable; `--dry-run`/`--no-deps`.
 - **`plugins/{blur,corners,dock}`** — reconciled to the real Plasma-6 mechanisms (Better-Blur
   effect for blur+corners; native panel for dock). Remove/repurpose P5-era assumptions.
 - **`aether doctor`** — read-only command: intended-vs-live activation diff. No writes.
