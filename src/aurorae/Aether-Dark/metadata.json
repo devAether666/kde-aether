@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "aurorae",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "aether.dev.666@gmail.com",
+                "Name": "aether"
+            }
+        ],
+        "Category": "Plasma 6 Window Decorations",
+        "Description": "Aether Dark — macOS traffic-light Aurorae decoration",
+        "EnabledByDefault": true,
+        "Id": "Aether-Dark",
+        "License": "GPL v3",
+        "Name": "Aether-Dark",
+        "ServiceTypes": [
+            "aurorae"
+        ],
+        "Version": "1.0",
+        "X-KDE-PluginInfo-blur": true
+    }
+}

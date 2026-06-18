@@ -30,5 +30,7 @@ OpenGLIsUnsafe=false
 WindowsBlockCompositing=true
 
 [org.kde.kdecoration2]
-library=org.kde.klassy
-theme=
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__Aether-Dark
+ButtonsOnLeft=XIA
+ButtonsOnRight=

@@ -140,6 +140,12 @@ func cmdBuild(args []string) error {
 	}
 	fmt.Printf("✓ dist/klassy/%s.kcsrc\n", name)
 
+	// Aurorae window decoration (macOS traffic-lights)
+	if err := buildAurorae(r, name); err != nil {
+		return fmt.Errorf("aurorae: %w", err)
+	}
+	fmt.Println("✓ dist/aurorae/Aether-Dark/")
+
 	// Konsole color scheme + profile
 	if err := buildKonsole(r, name); err != nil {
 		return fmt.Errorf("konsole: %w", err)
@@ -228,6 +234,15 @@ func buildKlassy(r *renderer.Renderer, name string) error {
 		return err
 	}
 	return os.RemoveAll(tmp)
+}
+
+// buildAurorae copies the Aether Aurorae window decoration (SVG traffic-light
+// buttons + recolored frame). Files are static SVG/INI; renderDir copies them
+// verbatim. Dark-only, so the theme name is fixed.
+func buildAurorae(r *renderer.Renderer, name string) error {
+	return renderDir(r,
+		filepath.Join("src", "aurorae", "Aether-Dark"),
+		filepath.Join(distDir, "aurorae", "Aether-Dark"))
 }
 
 func buildKonsole(r *renderer.Renderer, name string) error {
@@ -420,10 +435,12 @@ func cmdInstall(args []string) error {
 	if err := installer.ActivateGTK(themeName); err != nil {
 		fmt.Fprintf(os.Stderr, "  warning: activate gtk: %v\n", err)
 	}
-	installer.InstallKlassy(distDir, themeName)
-	fmt.Println("\nActivating Klassy decoration...")
-	if err := installer.ActivateKlassy(distDir, themeName); err != nil {
-		fmt.Fprintf(os.Stderr, "  warning: activate klassy: %v\n", err)
+	if err := installer.InstallAurorae(distDir); err != nil {
+		fmt.Fprintf(os.Stderr, "  warning: install aurorae: %v\n", err)
+	}
+	fmt.Println("\nActivating Aether window decoration (Aurorae)...")
+	if err := installer.ActivateAurorae(); err != nil {
+		fmt.Fprintf(os.Stderr, "  warning: activate aurorae: %v\n", err)
 	}
 	installer.InstallKonsole(distDir, themeName)
 	installer.InstallKate(distDir, themeName)

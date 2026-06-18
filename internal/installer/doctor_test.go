@@ -7,7 +7,7 @@ func TestDiagnoseFlagsWidgetStyleMismatch(t *testing.T) {
 		"widgetStyle":  "Klassy", // wrong
 		"colorScheme":  "Aether-Dark",
 		"plasmaTheme":  "Aether-Dark",
-		"decoration":   "org.kde.klassy",
+		"decoration":   "__aurorae__svg__Aether-Dark",
 		"kvantumTheme": "Aether-Dark",
 		"gtkTheme":     "Aether-Dark",
 		"blurEffect":   "/usr/lib/qt6/plugins/kwin/effects/plugins/forceblur.so",
@@ -30,7 +30,7 @@ func TestDiagnoseFlagsWidgetStyleMismatch(t *testing.T) {
 func TestDiagnoseAllGreen(t *testing.T) {
 	live := map[string]string{
 		"widgetStyle": "kvantum", "colorScheme": "Aether-Dark",
-		"plasmaTheme": "Aether-Dark", "decoration": "org.kde.klassy",
+		"plasmaTheme": "Aether-Dark", "decoration": "__aurorae__svg__Aether-Dark",
 		"kvantumTheme": "Aether-Dark", "gtkTheme": "Aether-Dark",
 		"blurEffect": "/path/forceblur.so",
 	}

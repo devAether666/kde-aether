@@ -23,7 +23,7 @@ func Diagnose(live map[string]string) []Check {
 		eq("Qt widget style (Kvantum)", "widgetStyle", "kvantum", true),
 		eq("Color scheme", "colorScheme", "Aether-Dark", true),
 		eq("Plasma desktop theme", "plasmaTheme", "Aether-Dark", true),
-		eq("Window decoration", "decoration", "org.kde.klassy", true),
+		eq("Window decoration", "decoration", "__aurorae__svg__Aether-Dark", true),
 		eq("Kvantum theme", "kvantumTheme", "Aether-Dark", true),
 		eq("GTK theme", "gtkTheme", "Aether-Dark", false),
 		{Name: "Blur effect installed", Want: "present",
@@ -53,7 +53,7 @@ func ReadLiveState() map[string]string {
 		"widgetStyle": kread("kdeglobals", "KDE", "widgetStyle"),
 		"colorScheme": kread("kdeglobals", "General", "ColorScheme"),
 		"plasmaTheme": kread("plasmarc", "Theme", "name"),
-		"decoration":  kread("kwinrc", "org.kde.kdecoration2", "library"),
+		"decoration":  kread("kwinrc", "org.kde.kdecoration2", "theme"),
 	}
 	// Kvantum active theme
 	if data, err := os.ReadFile(filepath.Join(home, ".config", "Kvantum", "kvantum.kvconfig")); err == nil {
