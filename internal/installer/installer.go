@@ -154,48 +154,48 @@ type SystemSettings struct {
 	IconTheme   string
 }
 
-// ApplySystemSettings applies KDE global settings for a unified macOS+GNOME look.
-// It patches individual config keys without overwriting full config files.
-func ApplySystemSettings(s SystemSettings) {
-	type kv struct{ file, group, key, val string }
-
-	settings := []kv{
+// BaseActivationKeys returns the static [file,group,key,val] config rows that
+// activate Aether independent of resolved tokens. Exported for testing.
+func BaseActivationKeys() [][4]string {
+	return [][4]string{
+		// ── Qt widget style: ACTIVATE KVANTUM (root cause of inert Qt polish) ──
+		{"kdeglobals", "KDE", "widgetStyle", "kvantum"},
 		// ── KRunner: Spotlight-style floating center ──
 		{"krunnerrc", "General", "FreeFloating", "true"},
-
 		// ── KWin Effects ──
 		{"kwinrc", "Plugins", "overviewEnabled", "true"},
 		{"kwinrc", "Plugins", "slideEnabled", "true"},
 		{"kwinrc", "Plugins", "wobblywindowsEnabled", "false"},
-		{"kwinrc", "Compositing", "AnimationSpeed", s.AnimSpeed},
-		{"kwinrc", "Effect-blur", "BlurStrength", "8"},
-		{"kwinrc", "Effect-blur", "NoiseStrength", "0"},
-
 		// ── KDE Behavior ──
 		{"kdeglobals", "KDE", "SingleClick", "false"},
 		{"kdeglobals", "Toolbar style", "ToolButtonStyle", "ToolButtonIconOnly"},
 		{"kdeglobals", "General", "XftAntialias", "1"},
 		{"kdeglobals", "General", "XftHintStyle", "hintslight"},
 		{"kdeglobals", "General", "XftSubPixel", "rgb"},
-
-		// ── Icons ──
-		{"kdeglobals", "Icons", "Theme", s.IconTheme},
-
-		// ── Cursor ──
-		{"kcminputrc", "Mouse", "cursorTheme", s.CursorTheme},
-		{"kcminputrc", "Mouse", "cursorSize", s.CursorSize},
-
-		// ── Dolphin: macOS/GNOME-like file manager ──
-		{"dolphinrc", "General", "RememberOpenedTabs", "false"},
-		{"dolphinrc", "General", "ShowSpaceInfo", "true"},
-		{"dolphinrc", "General", "ShowZoomSlider", "false"},
-		{"dolphinrc", "KFileDialog Settings", "Places Icons Static Size", "22"},
-		// Icon view: 72px thumbnails (macOS Finder default)
-		{"dolphinrc", "IconMode", "PreviewSize", "72"},
-		{"dolphinrc", "IconMode", "ZoomLevel", "4"},
-		// Compact details sidebar
-		{"dolphinrc", "PlacesPanel", "IconSize", "16"},
 	}
+}
+
+// ApplySystemSettings applies KDE global settings for a unified macOS+GNOME look.
+// It patches individual config keys without overwriting full config files.
+func ApplySystemSettings(s SystemSettings) {
+	type kv struct{ file, group, key, val string }
+	var settings []kv
+	for _, r := range BaseActivationKeys() {
+		settings = append(settings, kv{r[0], r[1], r[2], r[3]})
+	}
+	settings = append(settings,
+		kv{"kwinrc", "Compositing", "AnimationSpeed", s.AnimSpeed},
+		kv{"kdeglobals", "Icons", "Theme", s.IconTheme},
+		kv{"kcminputrc", "Mouse", "cursorTheme", s.CursorTheme},
+		kv{"kcminputrc", "Mouse", "cursorSize", s.CursorSize},
+		kv{"dolphinrc", "General", "RememberOpenedTabs", "false"},
+		kv{"dolphinrc", "General", "ShowSpaceInfo", "true"},
+		kv{"dolphinrc", "General", "ShowZoomSlider", "false"},
+		kv{"dolphinrc", "KFileDialog Settings", "Places Icons Static Size", "22"},
+		kv{"dolphinrc", "IconMode", "PreviewSize", "72"},
+		kv{"dolphinrc", "IconMode", "ZoomLevel", "4"},
+		kv{"dolphinrc", "PlacesPanel", "IconSize", "16"},
+	)
 
 	// ── Fonts ──
 	if s.UIFont != "" && s.UIFontSize != "" {
