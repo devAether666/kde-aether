@@ -390,6 +390,7 @@ func cmdInstall(args []string) error {
 	nonInteractive := fs.Bool("non-interactive", false, "skip interactive prompts, use defaults")
 	noDeps := fs.Bool("no-deps", false, "skip automatic dependency installation")
 	dryRun := fs.Bool("dry-run", false, "print actions without changing anything")
+	noDock := fs.Bool("no-dock", false, "skip the macOS floating-dock panel patch")
 	fs.Parse(args)
 
 	// Load and select plugins
@@ -468,6 +469,13 @@ func cmdInstall(args []string) error {
 			fmt.Println("\nInstalling Latte Dock layout...")
 			if err := installer.InstallLatte(distDir); err != nil {
 				fmt.Fprintf(os.Stderr, "  warning: latte: %v\n", err)
+			}
+		}
+
+		// macOS floating dock: patch the existing Plasma panel(s) unless skipped.
+		if dockPlugin.Name == "plasma" && !*noDock {
+			if err := installer.ApplyDock(*dryRun); err != nil {
+				fmt.Fprintf(os.Stderr, "  warning: dock: %v\n", err)
 			}
 		}
 
