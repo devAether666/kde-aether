@@ -457,12 +457,9 @@ func cmdInstall(args []string) error {
 		})
 	}
 
-	fmt.Printf("\n✓ Aether %s installed.\n", themeName)
-	fmt.Println("  Tips:")
-	fmt.Println("  • Konsole: Settings > Edit Current Profile > Aether-Dark")
-	fmt.Println("  • Kate/KWrite: Settings > Configure Kate > Colors > Aether Dark")
-	fmt.Println("  • Window decorations: System Settings > Window Decorations > Klassy > Import Preset")
-	fmt.Println("  • Log out and back in if blur/corner effects don't appear")
+	fmt.Printf("\n✓ Aether %s installed and applied.\n", themeName)
+	fmt.Println("  Run 'aether doctor' to verify activation.")
+	fmt.Println("  A few changes (global theme) may need a logout to fully settle.")
 	return nil
 }
 

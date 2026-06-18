@@ -98,7 +98,6 @@ func InstallKlassy(distDir, name string) {
 		return
 	}
 	fmt.Printf("  klassy preset → %s\n", dst)
-	fmt.Println("  → Open System Settings > Window Decorations > Klassy > Import Preset")
 }
 
 // InstallKate copies Kate/KSyntaxHighlighting color theme to ~/.local/share/org.kde.syntax-highlighting/themes/.
